@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>市集排班後台</title><meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14152a);--panel:light-dark(#f1f1fb,#1e2040);--ink:light-dark(#1c1e3d,#eeeefb);--soft:light-dark(#585b80,#b3b5d6);--line:light-dark(#d5d6ec,#363963);--brand:#4b54b0;--paid:#5f69c2;--due:#cd473b;--dueink:light-dark(#b8352a,#ff9d92);--duebg:light-dark(#fdeae8,#44211f);--ok:light-dark(#4b54b0,#aeb5ff);--field:light-dark(#ffffff,#14152a)}
+:root{color-scheme:light dark;--pb:light-dark(#c3cff2,#3c4a7d);--pt:light-dark(#23305f,#e6ebff);--rb:light-dark(#f5c4bc,#7a423c);--rt:light-dark(#6b251c,#ffe9e5);--bg:light-dark(#ffffff,#14152a);--panel:light-dark(#f1f1fb,#1e2040);--ink:light-dark(#1c1e3d,#eeeefb);--soft:light-dark(#585b80,#b3b5d6);--line:light-dark(#d5d6ec,#363963);--brand:#4b54b0;--paid:#5f69c2;--due:#cd473b;--dueink:light-dark(#b8352a,#ff9d92);--duebg:light-dark(#fdeae8,#44211f);--ok:light-dark(#4b54b0,#aeb5ff);--field:light-dark(#ffffff,#14152a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
@@ -17,26 +17,27 @@ button.p{background:var(--brand);border-color:var(--brand);color:#fff}button.d{c
 label{display:block;font-weight:700;font-size:15px}label input:not([type=checkbox]),label select,label textarea{margin-top:4px;font-weight:400}
 label small{font-weight:400;color:var(--soft)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp{justify-content:space-between}.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
-.tag{display:inline-block;padding:1px 8px;border-radius:5px;font-size:13px;font-weight:700;background:var(--panel);white-space:nowrap}.tag.due{background:var(--due);color:#fff}.tag.paid{background:var(--paid);color:#fff}
+.tag{display:inline-block;padding:1px 8px;border-radius:5px;font-size:13px;font-weight:700;background:var(--panel);white-space:nowrap}.tag.due{background:var(--rb);color:var(--rt)}.tag.paid{background:var(--pb);color:var(--pt)}
 .box{background:var(--panel);border-radius:12px;padding:16px}.stack>*+*{margin-top:14px}
 header{background:var(--brand);color:#fff;padding-top:max(20px,env(safe-area-inset-top))}
 header .soft{color:#e3e5ff}
 .awn{height:26px;margin-top:18px;background:radial-gradient(circle at 20px 0,var(--c1) 19.5px,#0000 20px) 0 0/80px 26px,radial-gradient(circle at 60px 0,var(--due) 19.5px,#0000 20px) 0 0/80px 26px;--c1:#fff;background-color:var(--bg);position:relative}
 @media(prefers-color-scheme:light){.awn{--c1:#8f97e0}}:root[data-theme=light] .awn{--c1:#8f97e0}
-nav{display:flex;gap:4px;overflow-x:auto;margin:14px 0 22px;border-bottom:2px solid var(--line)}
-nav button{border:0;background:none;border-radius:0;white-space:nowrap;border-bottom:4px solid #0000;margin-bottom:-2px;color:var(--soft)}nav button[aria-current=true]{color:var(--ink);border-color:var(--due)}
+nav{display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;margin:14px 0 22px;border-bottom:2px solid var(--line)}
+nav button{border:0;background:none;border-radius:0;white-space:nowrap;border-bottom:4px solid #0000;color:var(--soft)}nav button[aria-current=true]{color:var(--ink);border-color:var(--due)}
 nav b{background:var(--due);color:#fff;border-radius:9px;padding:0 7px;font-size:13px;margin-left:4px}
 .two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.cal>i{font-style:normal;text-align:center;font-size:14px;color:var(--soft)}
 .cal button{padding:6px 2px;min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;line-height:1.2;border-color:var(--line);font-weight:500}
 .cal button b{font-size:18px}.cal button span{font-size:13px}.cal .open{background:var(--panel);border-color:var(--paid)}.cal .open span{color:var(--ok);font-weight:800}.cal .off{color:var(--soft);background:none}.cal .sel{background:var(--brand);color:#fff}.cal .sel span{color:#fff}.cal .see{box-shadow:inset 0 0 0 2px var(--due)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:var(--field);border:1px solid var(--line);border-radius:6px;padding:2px 9px;font-size:14px}.chips .paid{background:var(--paid);color:#fff}.chips .due{background:var(--due);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:var(--field);border:1px solid var(--line);border-radius:6px;padding:2px 9px;font-size:14px}.chips .paid{background:var(--pb);border-color:var(--pb);color:var(--pt)}.chips .due{background:var(--rb);border-color:var(--rb);color:var(--rt)}
 .bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0;z-index:2}@media(min-width:861px){.bar{display:none}}
 .month{display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));gap:6px;min-width:880px}.sc{overflow-x:auto}
 .month>i{font-style:normal;text-align:center;font-weight:700;font-size:14px;color:var(--soft)}
 .day{border-top:2px solid var(--line);padding-top:4px}.day>button[data-d]{width:100%;border:0;background:none;padding:2px 4px;display:flex;justify-content:space-between;align-items:baseline;min-height:36px}.day>button[data-d] b{font-size:20px}.day>button[data-d] span{font-size:13px;color:var(--soft)}.day.today{border-color:var(--due)}
-.pill{display:block;width:100%;min-height:26px;text-align:left;border:0;border-radius:5px;padding:2px 7px;margin-bottom:3px;font-size:13px;font-weight:500;line-height:1.45;background:var(--paid)!important;color:#fff;overflow-wrap:anywhere}.pill.due{background:var(--due)!important}.pill.sub{padding-left:16px;opacity:.86}.pill small{font-size:13px;font-weight:700}
-@media(max-width:640px){.month{display:block;min-width:0}.month>i{display:none}.month>.e{display:none}.day{margin-bottom:16px}.pill{font-size:15px;padding:6px 10px;min-height:36px}}
+.pill{display:block;width:100%;min-height:26px;text-align:left;border:0;border-radius:5px;padding:2px 7px;margin-bottom:3px;font-size:13px;font-weight:500;line-height:1.45;background:var(--pb)!important;color:var(--pt);overflow-wrap:anywhere}.pill.due{background:var(--rb)!important;color:var(--rt)}.pill.sub{padding-left:16px;opacity:.8}.pill small{font-size:13px;font-weight:700}
+@media(min-width:1px){.day.can{cursor:text}.plus{display:block;padding:4px 7px;font-size:13px;color:var(--soft)}.day.can:hover .plus{color:var(--ink)}.pill.wait{opacity:.6}.inl input{min-height:40px;padding:6px 8px;border:2px solid var(--brand)}.inl div{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.inl button{min-height:36px;padding:4px 8px;font-size:13px;flex:1 1 auto}}
+@media(max-width:640px){.plus{font-size:15px;min-height:44px;padding:10px}.month{display:block;min-width:0}.month>i{display:none}.month>.e{display:none}.day{margin-bottom:16px}.pill{font-size:15px;padding:6px 10px;min-height:36px}}
 .item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}@media(max-width:640px){.item{grid-template-columns:auto minmax(0,1fr)}.item>:nth-child(3){grid-column:1/-1}}
 .item.n{grid-template-columns:minmax(0,1fr) auto}@media(max-width:640px){.item.n{grid-template-columns:minmax(0,1fr)}}
 .big{font-size:26px;font-weight:900;line-height:1.2}.bad{color:var(--dueink);font-weight:700}.pre{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -44,6 +45,8 @@ dialog{border:0;border-radius:14px;padding:20px;width:min(560px,calc(100vw - 24p
 #toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;z-index:99;max-width:calc(100vw - 32px);font-weight:700}
 .demo{background:light-dark(#fff,#0c0d1c);color:var(--ink);padding:8px 0;border-bottom:1px solid var(--line)}.demo button{min-height:44px}.demo button[aria-pressed=true]{background:var(--due);border-color:var(--due);color:#fff}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.stall{display:block;width:100%;text-align:left;padding:14px 16px;border:2px solid var(--line)}.stall:hover{border-color:var(--brand)}.stall b{display:block;font-size:19px}.stall span{font-weight:400;color:var(--soft)}
+.item>.tag{justify-self:start}
 </style></head><body>
 <div id="app"></div>
 <script>
@@ -55,7 +58,7 @@ var CORE = (function () {
   var HOLD = ['accepted', 'submitted', 'paid'];           // 佔用名額的狀態
   var DEFAULTS = {
     marketName: '松義市集', place: '中壢過嶺', capacity: 13, payDays: 7, maxPerCat: 2,
-    types: [{ name: '無電無水', price: 800 }, { name: '含小電、無水', price: 800 }],
+    types: [{ name: '無電無水', price: 800 }, { name: '含小電、無水', price: 900 }],
     cats: ['主食', '炸物', '燒烤', '滷味', '甜點', '飲品', '湯品麵線', '其他'],
     bankInfo: '', contact: '', siteUrl: '', openMonths: [], showPay: false
   };
@@ -84,6 +87,62 @@ var CORE = (function () {
   }
   function overdue(b, ctx) { return b.status === 'accepted' && !!b.dueAt && b.dueAt < today(ctx); }
   function spotsOf(v, db) { var n = Math.floor(+v || 1); if (n < 1 || n > 30) fail('攤位數不正確'); return n; }
+
+  function guessCat(n) {
+    var r = [['滷味', /滷|鴨頭|鳳爪|鹽水雞|涼拌/], ['甜點', /甜|蛋糕|奶酪|麻糬|豆花|舒芙蕾|銅鑼|布丁|車輪餅|可麗餅|鯛魚燒|冰淇淋|生乳捲|可頌|麵包|吐司|雞蛋仔|烘焙|狀元糕|紫米糕|大福|蛋塔|芋頭酥|爆米香|金牛角|貝果|金幣燒|神谷|優格|米蘇|梅花糕|煙囪|糰子/],
+      ['飲品', /飲品|手搖|豆乳$|茶/], ['湯品麵線', /關東煮|麵線|藥燉|湯|酸菜魚/], ['炸物', /炸|排骨酥|雞排|酥|臭豆腐|地瓜球|蚵爹|魷|豆乳雞|雙胞胎/],
+      ['燒烤', /烤|燒鳥|章魚燒|沙威瑪|bbq|擼串|香腸|熱狗/], ['主食', /飯|麵|包|餅|餃|壽司|粽|腸粉|漢堡|三明治|pizza|piazza|披薩|河粉|刈|pasta|蚵仔煎|牛排|潤餅|肉圓|粿|雞/]];
+    for (var i = 0; i < r.length; i++) if (r[i][1].test(n)) return r[i][0]; return '其他';
+  }
+
+  function norm(s) { return String(s || '').toLowerCase().replace(/[\s·・.,，、!！~～\-_'’"（）()【】\[\]]/g, ''); }
+  function known(db, stall) { var k = norm(stall), h = db.bookings.filter(function (b) { return k && norm(b.stall) === k; }); return h.filter(function (b) { return b.phone; }).pop() || h.pop() || null; }
+  /* 留言解析：抓出攤名、日期、包攤數。month 用在只寫「5號」的留言 */
+  function parseComments(text, t, month) {
+    var out = [], lost = [], prev = null, wait = null;
+    function ymd(m, d) { var y = +t.slice(0, 4), p = function (n) { return ('0' + n).slice(-2); }, x = y + '-' + p(m) + '-' + p(d); if (x < t && +t.slice(5, 7) - m > 6) x = (y + 1) + x.slice(4); return isDate(x) ? x : ''; }
+    String(text).split(/\r?\n/).forEach(function (raw) {
+      var line = raw.replace(/[０-９]/g, function (x) { return String.fromCharCode(x.charCodeAt(0) - 65248); }).replace(/／/g, '/').replace(/　/g, ' ').trim(), sender = '';
+      if (!line || /^(讚|回覆|分享|已編輯|查看|檢視|最相關|頭號粉絲|作者|\d+\s*(分鐘|小時|天|週|秒|則|分|時)|(昨天|今天)|[\d.\/]+\s*[（(]?(週|星期)?[一二三四五六日]?[)）]?$(?!))[\s\S]{0,18}$/.test(line) && !/\d+\s*[\/月]\s*\d+/.test(line)) return;
+      var q = line.split('\t'); if (q.length >= 3 && /\d{1,2}:\d{2}/.test(q[0])) { sender = q[1].trim(); line = q.slice(2).join(' '); }
+      line = line.replace(/^(上午|下午|凌晨|早上|晚上)?\s*\d{1,2}:\d{2}\s*(AM|PM)?\s*/i, '');
+      var ds = [], add = function (x) { if (x && ds.indexOf(x) < 0) ds.push(x); }, n = 1, m;
+      line = line.replace(/\d{4}\s*[\/年.-]\s*(?=\d{1,2}\s*[\/月.-]\s*\d)/g, '');
+      var W = '(?:\\s*[（(]\\s*(?:週|周|星期)?[一二三四五六日]\\s*[)）]|\\s*(?:週|周|星期)[一二三四五六日])?';
+      line = line.replace(new RegExp('(\\d{1,2})\\s*[\\/月]\\s*(\\d{1,2})(?!\\d)\\s*[日號号]?' + W + '((?:\\s*[-~～至到]\\s*(?:\\d{1,2}\\s*[\\/月]\\s*)?\\d{1,2}(?![\\d:\\/])\\s*[日號号]?' + W + ')?)((?:(?:\\s*[、,，.。和及跟&＆]\\s*\\d{1,2}(?!\\d|\\s*[\\/月])(?=\\s*(?:[日號号、,，.。和及跟&＆（(\\s]|$))|\\s+\\d{1,2}(?=\\s*[日號号]|\\s*$|\\s+\\d{1,2}(?:\\s|$)))\\s*[日號号]?' + W + ')*)', 'g'),
+        function (all, mo, d, range, more) {
+          var a = ymd(+mo, +d); if (!a) return all; add(a);
+          if (range) { var r = range.replace(/[（(].*?[)）]/g, '').match(/\d+/g), z = ymd(r.length > 1 ? +r[0] : +mo, +r[r.length - 1]); for (var x = a, k = 0; z && x < z && k < 31; k++) { x = addDays(x, 1); add(x); } }
+          (more.match(/\d+/g) || []).forEach(function (e) { add(ymd(+mo, +e)); }); return ' ';
+        });
+      if (month) line = line.replace(new RegExp('(\\d{1,2})\\s*[日號号]' + W, 'g'), function (all, d) { var x = month + '-' + ('0' + d).slice(-2); if (!isDate(x)) return all; add(x); return ' '; });
+      if (ds.length || /包/.test(line)) { if ((m = /包\s*(\d{1,2})\s*(?:攤|車|格)?/.exec(line)) || (m = /(\d{1,2})\s*攤/.exec(line))) { n = +m[1]; line = line.replace(m[0], ' '); } else if (/包場/.test(line)) { n = 12; line = line.replace('包場', ' '); } }
+      var items = ''; line = line.replace(/[（(]([^()（）]{1,60})[)）]/g, function (a, b) { if (/^[\s、,，\d週星期一二三四五六日]*$/.test(b)) return ' '; items += (items ? '、' : '') + b; return ' '; });
+      var name = line.replace(/@\S+|\+\s*1(?!\d)|我要|想要|報名|登記|預約|排班|麻煩|謝謝(你|您)?|感謝|老闆|小編|場主|您好|你好|哈囉|可以嗎|日期|攤名|攤位名稱|[:：;；!！?？~～。]/g, ' ').replace(/^[\s、,，.\-\/和及跟]+|[\s、,，.\-\/和及跟]+$/g, '').replace(/\s*[、,，]\s*[、,，\s]*/g, ' ').replace(/\s{2,}/g, ' ');
+      if (ds.length) {
+        if (!name && prev) name = prev.name, items = items || prev.items, n = n > 1 ? n : prev.n;
+        if (!name) name = sender; prev = null; var o = { stall: name.slice(0, 40), items: items, dates: ds.sort(), spots: n, line: sender, raw: raw.trim() };
+        if (wait) lost.push(wait.raw); wait = null; if (name) out.push(o); else wait = o;
+      } else if (name) {
+        if (wait) { wait.stall = name.slice(0, 40); wait.items = items; out.push(wait); wait = null; return; }
+        if (prev) lost.push(prev.raw); prev = { name: name, items: items, n: n, raw: raw.trim() };
+      }
+    });
+    if (wait) lost.push(wait.raw); if (prev) lost.push(prev.raw);
+    var m = {}, res = []; out.forEach(function (o) { var k = norm(o.stall) + '|' + o.spots; if (m[k]) { o.dates.forEach(function (d) { if (m[k].dates.indexOf(d) < 0) m[k].dates.push(d); }); m[k].dates.sort(); } else res.push(m[k] = o); });
+    return { list: res, lost: lost };
+  }
+  /* 某天能不能排：空字串＝可以 */
+  function block(db, stall, date, spots, t) {
+    if (date <= t) return '已截止'; if (day(db, date).closed) return '休市';
+    if (db.bookings.some(function (b) { return b.date === date && norm(b.stall) === norm(stall) && ['pending'].concat(HOLD).indexOf(b.status) >= 0; })) return '已報名過';
+    var left = cap(db, date) - used(db, date); return left < spots ? (left > 0 ? '只剩 ' + left : '額滿') : '';
+  }
+  /* 沒有手機時，用錄取通知裡的專屬連結代碼 */
+  function mine(db, p) {
+    if (p.code) { var c = str(p.code, 40), o = db.bookings.filter(function (b) { return b.id === c; })[0] || fail('連結無效，請跟場主確認'); return db.bookings.filter(function (b) { return b.stall === o.stall && b.phone === o.phone; }); }
+    var ph = phone(p.phone); if (!/^09\d{8}$/.test(ph)) fail('請輸入報名時填的手機號碼'); return db.bookings.filter(function (b) { return b.phone === ph; });
+  }
 
   function publicBooking(b, ctx) {
     return { id: b.id, date: b.date, stall: b.stall, items: b.items, spots: b.spots, amount: b.amount, status: b.status,
@@ -118,7 +177,7 @@ var CORE = (function () {
       if (!/^09\d{8}$/.test(b.phone)) fail('手機號碼請填 09 開頭共 10 碼');
       if (b.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email)) fail('Email 格式不正確');
       var spots = spotsOf(f.spots, db), amount = price(db, b.type, spots);
-      if (list(b.partners).length > spots - 1) fail('同行攤商數量超過攤位數');
+      if (list(b.partners).length > spots) fail('同行攤商數量超過攤位數');
       dates.forEach(function (d) {
         if (!isDate(d) || db.settings.openMonths.indexOf(d.slice(0, 7)) < 0) fail(d + ' 尚未開放報名');
         if (d <= today(ctx)) fail(md(d) + ' 已截止報名');
@@ -133,19 +192,38 @@ var CORE = (function () {
       return { count: dates.length };
     },
     lookup: function (db, p, ctx) {
-      var ph = phone(p.phone); if (!/^09\d{8}$/.test(ph)) fail('請輸入報名時填的手機號碼');
-      var bs = db.bookings.filter(function (b) { return b.phone === ph; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+      var bs = mine(db, p).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
       return { bookings: bs.map(function (b) { return publicBooking(b, ctx); }), bankInfo: bs.some(function (b) { return b.status === 'accepted'; }) ? db.settings.bankInfo : '' };
     },
+    findStall: function (db, p, ctx) {   // 匯款頁：用攤名找，不回傳聯絡資料
+      var k = norm(str(p.q, 40)); if (k.length < 2) fail('請至少輸入攤名兩個字');
+      var g = {}, o = [], t = today(ctx);
+      db.bookings.forEach(function (b) {
+        if (HOLD.indexOf(b.status) < 0 || (b.status !== 'accepted' && b.date < t)) return;
+        var names = [b.stall].concat(list(b.partners)), s = 0, hit = '';
+        names.forEach(function (x, i) {
+          var n = norm(x), v = 0; if (!n) return;
+          if (n === k) v = 4; else if (n.indexOf(k) >= 0 || (n.length > 1 && k.indexOf(n) >= 0)) v = 3;
+          else { var m = 0, seen = ''; k.split('').forEach(function (h) { if (n.indexOf(h) >= 0 && seen.indexOf(h) < 0) { m++; seen += h; } }); if (m >= 2 && m / Math.min(k.length, n.length) >= 0.6) v = 1; }
+          if (v > s) { s = v; hit = i ? x : ''; }
+        });
+        if (!s) return; var key = b.stall + '|' + b.phone, e = g[key];
+        if (!e) o.push(e = g[key] = { code: b.id, stall: b.stall, via: '', score: 0, due: 0, dates: [], wait: 0, paid: 0 });
+        if (s > e.score) { e.score = s; e.via = hit; }
+        if (b.status === 'accepted') { e.due += +b.amount; e.dates.push(b.date); } else if (b.status === 'submitted') e.wait++; else e.paid++;
+      });
+      var best = o.some(function (e) { return e.score > 1; });
+      return { list: o.filter(function (e) { return !best || e.score > 1; }).sort(function (a, b) { return b.score - a.score || (b.due > 0) - (a.due > 0); }).slice(0, 12).map(function (e) { e.dates.sort(); return { code: e.code, stall: e.stall, via: e.via, due: e.due, dates: e.dates, wait: e.wait, paid: e.paid, near: !best }; }) };
+    },
     pay: function (db, p, ctx) {
-      var ph = phone(p.phone), ids = p.ids || [], bs = ids.map(function (id) { return find(db, id); });
+      var own = mine(db, p), ids = (p.ids || []).filter(function (x, i, a) { return a.indexOf(x) === i; }), bs = ids.map(function (id) { return find(db, id); });
       if (!bs.length) fail('請勾選這次匯款的日期');
-      bs.forEach(function (b) { if (b.phone !== ph) fail('手機號碼不符'); if (b.status !== 'accepted') fail(md(b.date) + ' 目前不需要匯款，請重新查詢'); });
+      bs.forEach(function (b) { if (own.indexOf(b) < 0) fail('這筆報名不屬於你'); if (b.status !== 'accepted') fail(md(b.date) + ' 目前不需要匯款，請重新查詢'); });
       if (!/^\d{5}$/.test(str(p.last5))) fail('匯款帳號末五碼請填 5 位數字');
       if (!isDate(p.paidOn) || p.paidOn > today(ctx)) fail('匯款日期不正確');
       var amt = Math.round(+p.amount); if (!(amt > 0)) fail('請填寫匯款金額');
       if (!p.image) fail('請上傳匯款證明');
-      var pay = { id: ctx.uid('P'), phone: ph, stall: bs[0].stall, ids: ids.join(','), amount: amt, expected: bs.reduce(function (n, b) { return n + +b.amount; }, 0),
+      var pay = { id: ctx.uid('P'), phone: bs[0].phone, stall: bs[0].stall, ids: ids.join(','), amount: amt, expected: bs.reduce(function (n, b) { return n + +b.amount; }, 0),
         paidOn: p.paidOn, last5: str(p.last5), proof: '', status: 'waiting', createdAt: ctx.now, receivedOn: '', reason: '', by: '' };
       pay.proof = ctx.saveProof(p.image, pay.stall + '_' + pay.paidOn + '_' + pay.last5);
       db.payments.push(pay); bs.forEach(function (b) { b.status = 'submitted'; b.payId = pay.id; });
@@ -156,6 +234,19 @@ var CORE = (function () {
       need(ctx);
       return { role: ctx.role, today: today(ctx), settings: db.settings, days: db.days, payments: db.payments,
         bookings: db.bookings.map(function (b) { var c = JSON.parse(JSON.stringify(b)); c.overdue = overdue(b, ctx); return c; }) };
+    },
+    importList: function (db, p, ctx) {   // 整批匯入：留言進待審核；direct＝場主直接打上班表
+      need(ctx, 'owner'); var n = 0, skip = [], l = p.list || []; if (!l.length) fail('沒有可匯入的報名'); if (l.length > 200) fail('一次最多 200 位');
+      l.forEach(function (f) {
+        var stall = str(f.stall, 40), spots = spotsOf(f.spots, db), old = known(db, stall) || {}; if (!stall) fail('有報名缺少攤位名稱'); if (list(f.partners).length > spots) fail(stall + ' 的同行攤商超過包攤數');
+        (f.dates || []).slice(0, 31).forEach(function (d) {
+          if (!isDate(d)) return; var why = block(db, stall, d, spots, today(ctx)); if (why) { skip.push(stall + ' ' + md(d) + ' ' + why); return; }
+          var type = db.settings.types.filter(function (t) { return t.name === old.type; })[0] || db.settings.types[0];
+          db.bookings.push({ id: ctx.uid('B'), date: d, stall: old.stall || stall, cat: str(f.cat, 20), items: str(f.items) || old.items || '', type: type.name, spots: spots, partners: list(f.partners).join('、'), amount: type.price * spots, status: p.direct ? 'accepted' : 'pending',
+            name: old.name || '', phone: old.phone || '', line: str(f.line, 40) || old.line || '', email: old.email || '', memo: '', createdAt: ctx.now, dueAt: p.direct ? dueFor(today(ctx), d, +db.settings.payDays) : '', reason: '', notified: '', payId: '', source: p.direct ? '場主排入' : '留言匯入' }); n++;
+        });
+      });
+      return { count: n, skip: skip };
     },
     accept: function (db, p, ctx) {
       need(ctx, 'owner'); var bs = (p.ids || []).map(function (id) { return find(db, id); });
@@ -190,7 +281,7 @@ var CORE = (function () {
       var spots = spotsOf(f.spots, db), amount = Math.round(+f.amount); if (!(amount >= 0)) fail('金額不正確');
       if (b.status === 'submitted' && (amount !== +b.amount)) fail('對帳中不能改金額，請會計先處理');
       if (b.status === 'paid' && amount !== +b.amount) fail('已匯款的金額不能修改');
-      if (list(f.partners).length > spots - 1) fail('同行攤商數量超過攤位數');
+      if (list(f.partners).length > spots) fail('同行攤商數量超過攤位數');
       if (b.status !== 'pending' && cap(db, f.date) - used(db, f.date, b.id) < spots) fail(md(f.date) + ' 名額不足');
       b.stall = str(f.stall, 40); b.cat = str(f.cat, 20); b.items = str(f.items); b.type = str(f.type, 40); b.date = f.date; b.spots = spots; b.amount = amount;
       b.partners = list(f.partners).join('、'); b.name = str(f.name, 30); b.phone = ph; b.line = str(f.line, 40); b.email = str(f.email, 100); b.memo = str(f.memo, 300);
@@ -246,17 +337,17 @@ var CORE = (function () {
       s.openMonths = om; s.showPay = !!f.showPay; return { ok: true };
     }
   };
-  var WRITE = { apply: 1, pay: 1, accept: 1, reject: 1, cancel: 1, save: 1, extend: 1, notified: 1, confirm: 1, sendBack: 1, direct: 1, setDay: 1, settings: 1 };
+  var WRITE = { importList: 1, apply: 1, pay: 1, accept: 1, reject: 1, cancel: 1, save: 1, extend: 1, notified: 1, confirm: 1, sendBack: 1, direct: 1, setDay: 1, settings: 1 };
   function need(ctx, role) {
     if (!ctx.role) { var e = new Error('請重新登入'); e.user = true; e.auth = true; throw e; }
     if (role && ctx.role !== role) fail(role === 'owner' ? '這個動作需要場主權限' : '這個動作需要會計權限');
   }
   function byPerson(bs) { var m = {}, o = []; bs.forEach(function (b) { var k = (b.phone || b.id) + '|' + b.stall; if (!m[k]) o.push(m[k] = []); m[k].push(b); }); return o; }
   function mail(ctx, bs, subject, body) { var b = bs[0]; if (!b.email || !ctx.mail) return false; return ctx.mail(b.email, subject, body); }
-  function acceptText(db, bs) {
+  function acceptText(db, bs, url) {
     var s = db.settings, sum = bs.reduce(function (n, b) { return n + +b.amount; }, 0), due = bs.map(function (b) { return b.dueAt; }).sort()[0];
     return bs[0].stall + ' 您好：\n\n恭喜錄取' + s.marketName + '，日期如下：\n' + bs.map(function (b) { return '・' + md(b.date) + (+b.spots > 1 ? ' ' + b.spots + ' 攤' : '') + ' ' + b.amount + ' 元'; }).join('\n') +
-      '\n\n合計 ' + sum + ' 元，請在 ' + md(due) + ' 前完成匯款。\n' + (s.bankInfo ? '\n' + s.bankInfo + '\n' : '') + '\n匯款後請到報名網頁的「查詢與匯款」上傳匯款證明，會計確認後才算完成排班。' + (s.siteUrl ? '\n' + s.siteUrl : '');
+      '\n\n合計 ' + sum + ' 元，請在 ' + md(due) + ' 前完成匯款。\n' + (s.bankInfo ? '\n' + s.bankInfo + '\n' : '') + '\n匯款後請點專屬連結上傳匯款證明，會計確認後才算完成排班。' + (url || s.siteUrl ? '\n' + (url || s.siteUrl).split(/[?#]/)[0] + '?k=' + bs[0].id : '');
   }
   /* 銀行明細比對：同一行同時出現末五碼與金額才算符合，一行只用一次 */
   function matchBank(text, pays) {
@@ -282,7 +373,7 @@ var CORE = (function () {
     return out;
   }
   function run(db, action, p, ctx) { if (!A.hasOwnProperty(action)) fail('不支援的動作'); return A[action](db, p || {}, ctx); }
-  return { run: run, WRITE: WRITE, DEFAULTS: DEFAULTS, cap: cap, used: used, held: held, label: label, list: list, md: md, addDays: addDays, dueFor: dueFor, suggest: suggest, matchBank: matchBank, acceptText: acceptText, byPerson: byPerson, day: day };
+  return { guessCat: guessCat, known: known, parseComments: parseComments, block: block, run: run, WRITE: WRITE, DEFAULTS: DEFAULTS, cap: cap, used: used, held: held, label: label, list: list, md: md, addDays: addDays, dueFor: dueFor, suggest: suggest, matchBank: matchBank, acceptText: acceptText, byPerson: byPerson, day: day };
 })();
 {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -304,7 +395,7 @@ async function call(action, p = {}) {
   return r.data;
 }
 async function go(fn, btn) { if (busy) return; busy = true; const t = btn?.textContent; if (btn) { btn.disabled = true; btn.textContent = '處理中…'; } try { await fn(); } catch (e) { toast(e.message); } finally { busy = false; if (btn) { btn.disabled = false; btn.textContent = t; } } }
-function dlg(html, onOpen) { let d = $('#dlg'); d?.remove(); d = document.createElement('dialog'); d.id = 'dlg'; d.innerHTML = html; document.body.append(d); d.addEventListener('close', () => d.remove()); d.addEventListener('click', e => { if (e.target.closest('[data-x]')) d.close(); }); d.showModal(); onOpen?.(d); return d; }
+function dlg(html, onOpen) { const ts = $('#toast'); let d = $('#dlg'); d?.remove(); d = document.createElement('dialog'); d.id = 'dlg'; d.innerHTML = html; document.body.append(d); d.addEventListener('close', () => { const t = $('#toast', d); if (t) document.body.append(t); d.remove(); }); d.addEventListener('click', e => { if (e.target.closest('[data-x]')) d.close(); }); d.showModal(); if (ts) d.append(ts); onOpen?.(d); return d; }
 function ask(title, body, okText, fn, input) { const d = dlg(`<form class="stack"><h2>${esc(title)}</h2>${body ? `<p class="pre">${esc(body)}</p>` : ''}${input ? `<label>${esc(input)}<input id="askv" maxlength="150"></label>` : ''}<div class="row"><button class="p">${esc(okText)}</button><button type="button" data-x>返回</button></div></form>`); $('form', d).onsubmit = e => { e.preventDefault(); go(async () => { await fn($('#askv', d)?.value || ''); d.close(); }, $('.p', d)); }; }
 const copy = async t => { try { await navigator.clipboard.writeText(t); toast('已複製'); } catch { toast('無法自動複製，請長按文字複製'); } };
 const obj = f => Object.fromEntries(new FormData(f));
@@ -312,9 +403,10 @@ const head = (t, s) => `<header><div class="w"><h1>${esc(t)}</h1><p class="soft"
 const opts = (a, v) => a.map(x => `<option ${x === v ? 'selected' : ''}>${esc(x)}</option>`).join('');
 
 /* ================= 攤商頁 ================= */
+let key = DEMO ? '' : new URLSearchParams(location.search).get('k') || '';
 let P, vm, sel = new Set(), see = '';
 async function vendor() {
-  P = await call('public'); if (!P.openMonths.includes(vm)) vm = P.openMonths.find(m => dates(m).some(d => P.days[d].left && !P.days[d].past)) || P.openMonths[0];
+  P = await call('public'); P.openMonths = P.openMonths.filter(m => m >= P.today.slice(0, 7)); if (!P.openMonths.includes(vm)) vm = P.openMonths.find(m => dates(m).some(d => P.days[d].left && !P.days[d].past)) || P.openMonths[0];
   $('#app').innerHTML = head(P.marketName + '攤商報名', esc(P.place) + '・選日期報名，錄取後 ' + P.payDays + ' 天內匯款') + `<main class="w"><nav><button data-v="a">報名</button><button data-v="b">查詢與匯款</button></nav>
   <section id="va"><div class="two"><div class="stack"><div id="vcal"></div><div id="vsee"></div></div>
   <form id="vf" class="box stack"><h2>報名資料</h2><div id="vsel"></div>
@@ -339,7 +431,8 @@ async function vendor() {
   }, $('#vf .p')); };
   $('#f-spots').oninput = drawV; $('#f-type').onchange = drawV;
   $('#vcal').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.m) vm = b.dataset.m; else { see = b.dataset.d; const o = P.days[see]; if (sel.has(see)) sel.delete(see); else if (!o.past && o.left >= spots()) sel.add(see); else if (!o.past && o.left) toast('當天只剩 ' + o.left + ' 個空位'); } drawV(); };
-  $('#lf').onsubmit = e => { e.preventDefault(); go(look, $('#lf .p')); };
+  $('#lf').onsubmit = e => { e.preventDefault(); key = ''; go(look, $('#lf .p')); };
+  if (key) { tab('b'); go(look); }
   drawV();
 }
 const spots = () => Math.max(1, +$('#f-spots').value || 1);
@@ -354,7 +447,7 @@ function drawV() {
   $('#vsum').textContent = a.length ? `${a.length} 天，共 ${nt(pr)}` : ''; $('#vbar').innerHTML = a.length ? `<button class="p" type="button" style="width:100%" id="vgo">已選 ${a.length} 天，填寫報名資料</button>` : ''; if ($('#vgo')) $('#vgo').onclick = () => $('#vf').scrollIntoView({ block: 'start' });
 }
 async function look() {
-  const phone = $('#l-phone').value, r = await call('lookup', { phone }); store.set('mk-phone', phone);
+  const phone = $('#l-phone')?.value || '', who = key ? { code: key } : { phone }, r = await call('lookup', who); if (!key) store.set('mk-phone', phone);
   const due = r.bookings.filter(b => b.status === 'accepted');
   $('#lres').innerHTML = `<h2>你的報名</h2>` + (r.bookings.map(b => `<div class="item n"><div><h3>${md(b.date)} ${esc(b.stall)}${b.spots > 1 ? '，' + b.spots + ' 攤' : ''}</h3><p class="soft">${nt(b.amount)}${b.status === 'accepted' ? `，${md(b.dueAt)} 前匯款` : ''}${b.reason ? '，' + esc(b.reason) : ''}</p></div><span class="tag ${b.status === 'paid' ? 'paid' : b.status === 'accepted' ? 'due' : ''}">${b.overdue ? '已逾期' : b.status === 'accepted' ? '已錄取，待匯款' : ST[b.status]}</span></div>`).join('') || '<p>查不到這支手機的報名。</p>');
   if (!due.length) { $('#lpay').innerHTML = ''; return; }
@@ -365,7 +458,19 @@ async function look() {
    <label>匯款日期<input id="p-on" name="paidOn" type="date" max="${t}" value="${t}" required></label><label>匯款證明圖片<input id="p-img" type="file" accept="image/*" required></label><button class="p">送出，等會計對帳</button></form>`;
   const sum = () => { const s = $$('#pf [type=checkbox]:checked').reduce((n, c) => n + +c.dataset.a, 0); $('#psum').textContent = '應匯 ' + nt(s); $('#p-amount').value = s || ''; };
   $$('#pf [type=checkbox]').forEach(c => c.onchange = sum); sum(); if ($('#bc')) $('#bc').onclick = () => copy(r.bankInfo);
-  $('#pf').onsubmit = e => { e.preventDefault(); go(async () => { const f = obj(e.target), image = await shrink($('#p-img').files[0]); await call('pay', { ...f, phone, image, ids: $$('#pf [type=checkbox]:checked').map(c => c.value) }); await look(); toast('已送出，會計確認後會顯示已匯款'); }, $('#pf button.p')); };
+  $('#pf').onsubmit = e => { e.preventDefault(); go(async () => { const f = obj(e.target), image = await shrink($('#p-img').files[0]); await call('pay', { ...f, ...who, image, ids: $$('#pf [type=checkbox]:checked').map(c => c.value) }); await look(); toast('已送出，會計確認後會顯示已匯款'); }, $('#pf button.p')); };
+}
+/* 獨立匯款頁：只用攤名 */
+async function payPage() {
+  key = ''; P = await call('public');
+  $('#app').innerHTML = head(P.marketName + '匯款回報', '找到你的攤名，選日期，上傳匯款證明') + `<main class="w" style="padding-block:24px 48px;max-width:760px"><form id="ff" class="box stack"><label style="font-size:18px">你的攤位名稱<input id="f-q" type="search" maxlength="40" required placeholder="輸入攤名，兩個字以上" autocomplete="off" enterkeyhint="search"></label><button class="p" style="width:100%">尋找攤位</button></form><div id="fr" class="stack" style="margin-top:18px"></div><div id="fd" class="stack" hidden style="margin-top:18px"><button id="fb">重新找攤位</button><div id="lpay"></div><div id="lres"></div></div><p class="soft" style="margin-top:24px">${P.contact ? '找不到攤名請聯絡：' + esc(P.contact) : '找不到攤名，請聯絡場主。'}</p></main>`;
+  const back = on => { $('#ff').hidden = $('#fr').hidden = on; $('#fd').hidden = !on; };
+  $('#fb').onclick = () => { key = ''; back(false); $('#fr').innerHTML = ''; $('#f-q').focus(); };
+  $('#ff').onsubmit = e => { e.preventDefault(); go(async () => {
+    const r = (await call('findStall', { q: $('#f-q').value })).list;
+    $('#fr').innerHTML = r.length ? `<h2>${r[0].near ? '沒有完全相同的攤名，是這些嗎？' : '點選你的攤位'}</h2>` + r.map(o => `<button class="stall" data-k="${esc(o.code)}"><b>${esc(o.stall)}</b><span>${o.via ? esc(o.via) + ' 由這攤一起匯款　' : ''}${o.due ? o.dates.map(md).join('、') + '，待匯款 ' + nt(o.due) : o.wait ? '已上傳，等會計確認' : '都已匯款'}</span></button>`).join('') : '<h2>找不到這個攤名</h2><p>換短一點的關鍵字試試，例如只打「甜甜圈」。</p>';
+  }, $('#ff .p')); };
+  $('#fr').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; key = b.dataset.k; go(async () => { $('#lres').innerHTML = $('#lpay').innerHTML = ''; await look(); back(true); scrollTo(0, 0); }); };
 }
 async function shrink(file) {
   const u = URL.createObjectURL(file); try { const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('這個檔案無法讀取，請改用截圖')); i.src = u; });
@@ -381,24 +486,77 @@ function login() {
 async function reload() { D = await call('admin'); role = D.role; draw(); }
 const act = (a, p, msg) => async () => { await call(a, p); await reload(); if (msg) toast(msg); };
 const by = s => D.bookings.filter(b => b.status === s), bk = id => D.bookings.find(b => b.id === id);
+const next12 = () => Array.from({ length: 12 }, (_, i) => new Date(Date.UTC(+D.today.slice(0, 4), +D.today.slice(5, 7) + i, 1)).toISOString().slice(0, 7));
+const mSel = ms => `<select id="msel" aria-label="月份" style="width:auto">${ms.map(m => `<option value="${m}" ${m === am ? 'selected' : ''}>${mName(m)}${D.settings.openMonths.includes(m) ? '・開放中' : ''}</option>`).join('')}</select>`;
+const openM = (m, on) => act('settings', { settings: { ...D.settings, openMonths: on ? [...D.settings.openMonths, m] : D.settings.openMonths.filter(x => x !== m) } }, mName(m) + (on ? '已開放報名' : '已關閉報名'));
 function draw() {
-  const ms = [...new Set([...D.settings.openMonths, ...D.bookings.map(b => b.date.slice(0, 7))])].sort(); if (!ms.length) ms.push(D.today.slice(0, 7)); if (!ms.includes(am)) am = ms.find(m => m >= D.today.slice(0, 7)) || ms.at(-1);
+  const ms = [...new Set([...D.settings.openMonths, ...D.bookings.map(b => b.date.slice(0, 7))])].sort(); if (!ms.length) ms.push(D.today.slice(0, 7)); if (!am) am = ms.find(m => m >= D.today.slice(0, 7)) || ms.at(-1);
+  next12().forEach(m => ms.includes(m) || ms.push(m)); ms.sort();
   const own = role === 'owner', wait = D.payments.filter(y => y.status === 'waiting'), tabs = [['cal', '班表'], ...(own ? [['rev', '報名審核', by('pending').length]] : []), ['due', '待匯款', by('accepted').length], ['pay', '對帳', wait.length], ...(own ? [['set', '設定']] : [])];
   if (!tabs.some(t => t[0] === tab)) tab = 'cal'; const y = scrollY;
-  $('#app').innerHTML = head(D.settings.marketName + '排班後台', own ? '場主：審核報名、安排班表' : '會計：核對匯款、確認入帳') + `<main class="w"><nav>${tabs.map(t => `<button data-t="${t[0]}" aria-current="${tab === t[0]}">${t[1]}${t[2] ? `<b>${t[2]}</b>` : ''}</button>`).join('')}</nav><section id="sec" class="stack" style="padding-bottom:60px"></section></main>`;
-  $('nav').onclick = e => { const t = e.target.closest('[data-t]'); if (t) { tab = t.dataset.t; draw(); scrollTo(0, 0); } }; ({ cal, rev, due, pay, set })[tab](ms, own); scrollTo(0, y);
+  const sx = $('.sc')?.scrollLeft || 0; $('#app').innerHTML = head(D.settings.marketName + '排班後台', own ? '場主：審核報名、安排班表' : '會計：核對匯款、確認入帳') + `<main class="w"><nav>${tabs.map(t => `<button data-t="${t[0]}" aria-current="${tab === t[0]}">${t[1]}${t[2] ? `<b>${t[2]}</b>` : ''}</button>`).join('')}</nav><section id="sec" class="stack" style="padding-bottom:60px"></section></main>`;
+  $('nav').onclick = e => { const t = e.target.closest('[data-t]'); if (t) { tab = t.dataset.t; draw(); scrollTo(0, 0); } }; ({ cal, rev, due, pay, set })[tab](ms, own); if ($('#msel')) $('#msel').onchange = e => { am = e.target.value; inl = null; draw(); }; if ($('.sc')) $('.sc').scrollLeft = sx; scrollTo(0, y);
 }
 function cal(ms, own) {
   const s = $('#sec'), all = D.bookings.filter(b => b.date.startsWith(am) && ['accepted', 'submitted', 'paid'].includes(b.status)), un = all.filter(b => b.status !== 'paid'), sum = a => a.reduce((n, b) => n + +b.amount, 0), free = dates(am).filter(d => d > D.today).reduce((n, d) => n + Math.max(0, CORE.cap(D, d) - CORE.used(D, d)), 0);
-  s.innerHTML = `<div class="row sp"><div class="row"><h2>${mName(am)}班表</h2>${ms.length > 1 ? ms.map(m => `<button data-m="${m}" ${m === am ? 'class="p"' : ''}>${+m.slice(5)} 月</button>`).join('') : ''}</div><div class="row"><input id="q" type="search" aria-label="搜尋攤商" placeholder="搜尋攤商" value="${esc(q)}" style="width:170px">${own ? '<button class="p" id="add">新增排班</button>' : ''}</div></div>
-  <div class="row"><span class="tag paid">已匯款 ${nt(sum(all) - sum(un))}</span><span class="tag due">未匯款 ${nt(sum(un))}</span><span class="tag">剩 ${free} 個空位</span></div><div class="sc" tabindex="0" aria-label="月班表"><div class="month">${[...WD].map(x => `<i>週${x}</i>`).join('')}${'<div class="e"></div>'.repeat(lead(am))}${dates(am).map(d => { const o = CORE.day(D, d), left = CORE.cap(D, d) - CORE.used(D, d), w = by('pending').filter(b => b.date === d).length;
-    return `<div class="day ${d === D.today ? 'today' : ''}"><button data-d="${d}" ${own ? '' : 'disabled style="opacity:1"'}><b>${+d.slice(8)}</b><span>${o.closed ? '休市' : left > 0 ? '剩 ' + left : left < 0 ? '超出 ' + -left : '額滿'}${w ? '・' + w + ' 待審' : ''}</span></button>${CORE.held(D, d).map(b => { const c = b.status === 'paid' ? '' : 'due', ps = CORE.list(b.partners); return `<button class="pill ${c}" data-b="${esc(b.id)}" data-n="${esc(b.stall)}">${esc(CORE.label(b))}${b.status === 'submitted' ? ' <small>待對帳</small>' : b.overdue ? ' <small>逾期</small>' : ''}</button>` + ps.map(x => `<button class="pill sub ${c}" data-b="${esc(b.id)}" data-n="${esc(x)}">${esc(x)}</button>`).join(''); }).join('')}</div>`; }).join('')}</div></div><p class="soft">紅色是未匯款，藍紫色是已匯款。縮排的是包場的同行攤商。${own ? '點日期可改名額或休市，點攤商可看資料與修改。' : ''}</p>`;
-  const f = () => { q = $('#q').value.trim(); $$('.pill').forEach(p => p.style.visibility = !q || p.dataset.n.toLowerCase().includes(q.toLowerCase()) ? '' : 'hidden'); }; $('#q').oninput = f; f(); if ($('#add')) $('#add').onclick = () => edit();
-  s.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.m) { am = b.dataset.m; draw(); } if (b.dataset.b) detail(bk(b.dataset.b)); if (b.dataset.d && own) dayDlg(b.dataset.d); };
+  s.innerHTML = `<div class="row sp"><div class="row"><h2>${mName(am)}班表</h2>${mSel(ms)}</div><div class="row"><input id="q" type="search" aria-label="搜尋攤商" placeholder="搜尋攤商" value="${esc(q)}" style="width:170px">${own ? '<button class="p" id="typ">打班表</button><button id="add">新增單筆</button>' : ''}</div></div>
+  ${own ? `<div class="box row sp"><b>${D.settings.openMonths.includes(am) ? '攤商現在可以報名 ' + mName(am) : mName(am) + ' 尚未開放，攤商看不到也不能報名'}</b><button id="opn" ${D.settings.openMonths.includes(am) ? '' : 'class="p"'}>${D.settings.openMonths.includes(am) ? '關閉報名' : '開放報名'}</button></div>` : ''}<div class="row"><span class="tag paid">已匯款 ${nt(sum(all) - sum(un))}</span><span class="tag due">未匯款 ${nt(sum(un))}</span><span class="tag">剩 ${free} 個空位</span></div><div class="sc" tabindex="0" aria-label="月班表"><div class="month">${[...WD].map(x => `<i>週${x}</i>`).join('')}${'<div class="e"></div>'.repeat(lead(am))}${dates(am).map(d => { const o = CORE.day(D, d), left = CORE.cap(D, d) - CORE.used(D, d), w = by('pending').filter(b => b.date === d).length;
+    const wt = Q.filter(x => x.d === d); return `<div class="day ${d === D.today ? 'today' : ''} ${own && d >= D.today ? 'can' : ''}" data-day="${d}"><button data-d="${d}" ${own ? '' : 'disabled style="opacity:1"'}><b>${+d.slice(8)}</b><span>${o.closed ? '休市' : left > 0 ? '剩 ' + left : left < 0 ? '超出 ' + -left : '額滿'}${w ? '・' + w + ' 待審' : ''}</span></button>${CORE.held(D, d).map(b => { const c = b.status === 'paid' ? '' : 'due', ps = CORE.list(b.partners); return `<button class="pill ${c}" data-b="${esc(b.id)}" data-n="${esc(b.stall)}">${esc(CORE.label(b))}${b.status === 'submitted' ? ' <small>待對帳</small>' : b.overdue ? ' <small>逾期</small>' : ''}</button>` + ps.map(x => `<button class="pill sub ${c}" data-b="${esc(b.id)}" data-n="${esc(x)}">${esc(x)}</button>`).join(''); }).join('')}${wt.map(x => `<span class="pill due wait">${esc(x.t)} <small>儲存中</small></span>`).join('')}${own && inl?.d === d ? inForm(d) : own && d >= D.today && !o.closed && left > 0 ? '<span class="plus">＋ 加攤商</span>' : ''}</div>`; }).join('')}</div></div><p class="soft">淺紅色是未匯款，淺藍色是已匯款。縮排的是包場的同行攤商。${own ? '點日期那格就能直接打攤名，按 Enter 加入；點攤商可看資料與修改。' : ''}</p>`;
+  const f = () => { q = $('#q').value.trim(); $$('.pill').forEach(p => p.style.visibility = !q || p.dataset.n.toLowerCase().includes(q.toLowerCase()) ? '' : 'hidden'); }; $('#q').oninput = f; f(); if ($('#opn')) $('#opn').onclick = e => go(openM(am, !D.settings.openMonths.includes(am)), e.target); if ($('#add')) { $('#add').onclick = () => edit(); $('#typ').onclick = () => typeIn(dates(am).find(d => d > D.today && CORE.cap(D, d) > CORE.used(D, d)) || dates(am).find(d => d > D.today)); }
+  s.onclick = e => { const b = e.target.closest('button'), cell = e.target.closest('.day');
+    if (own && cell && !e.target.closest('.inl') && (!b || b.dataset.d)) { const d = cell.dataset.day, o = CORE.day(D, d); if (d < D.today || o.closed || CORE.cap(D, d) <= CORE.used(D, d)) { if (b) dayDlg(d); return; } if (inl?.d !== d) { inl = { d, v: '' }; draw(); } else $('#in-t').focus(); return; }
+    if (!b) return; if (b.dataset.b) detail(bk(b.dataset.b)); };
+  if (own) inWire(s);
 }
+/* 在日期格直接打攤商：Enter 加入，可連續打，背後依序存檔 */
+let inl = null, Q = [], run1 = false, ime = false, imeAt = 0;
+const inForm = d => `<form class="inl" id="in-f"><input id="in-t" list="in-l" maxlength="60" autocomplete="off" enterkeyhint="done" aria-label="${md(d)} 攤商名稱" placeholder="攤商名稱"><datalist id="in-l">${[...new Set(D.bookings.map(b => b.stall))].map(v => `<option value="${esc(v)}">`).join('')}</datalist><div><button class="p">加入</button><button type="button" id="in-s">名額休市</button><button type="button" id="in-x">完成</button></div></form>`;
+function inWire(s) {
+  const T = $('#in-t', s); if (!T) return; const d = inl.d;
+  T.value = inl.v; T.focus({ preventScroll: true }); T.oninput = () => inl.v = T.value;
+  T.addEventListener('compositionstart', () => ime = true); T.addEventListener('compositionend', () => { ime = false; imeAt = Date.now(); });
+  T.onkeydown = e => { if (e.key === 'Escape') { inl = null; draw(); } };
+  $('#in-x', s).onclick = () => { if (T.value.trim()) { toast('還有攤名沒加入，請按「加入」或清空'); T.focus(); return; } inl = null; draw(); }; $('#in-s', s).onclick = () => { inl = null; draw(); dayDlg(d); };
+  $('#in-f', s).onsubmit = e => { e.preventDefault(); if (ime || Date.now() - imeAt < 60) return;
+    const t = T.value.trim(), m = /\s*包\s*(\d{1,2})\s*攤?$/.exec(t), f = /\s*包場$/.exec(t), stall = t.replace(m ? m[0] : f ? f[0] : /$^/, '').trim(), n = m ? +m[1] : f ? 12 : 1; if (!stall) return;
+    const wait = Q.filter(x => x.d === d), left = CORE.cap(D, d) - CORE.used(D, d) - wait.reduce((k, x) => k + x.b.spots, 0);
+    if (n < 1 || n > left) { toast(left > 0 ? '當天只剩 ' + left + ' 個空位' : '當天已額滿'); return; }
+    if (wait.some(x => x.b.stall === stall) || D.bookings.some(b => b.date === d && b.stall === stall && ['pending', 'accepted', 'submitted', 'paid'].includes(b.status))) { toast(stall + ' 這天已經有了'); return; }
+    const k = CORE.known(D, stall) || {}, c = k.cat || CORE.guessCat(stall), ty = D.settings.types.find(x => x.name === k.type) || D.settings.types[0];
+    Q.push({ d, t, b: { date: d, stall, cat: D.settings.cats.includes(c) ? c : D.settings.cats.at(-1), items: k.items || '', type: ty.name, spots: n, amount: ty.price * n, partners: '', name: k.name || '', phone: k.phone || '', line: k.line || '', email: k.email || '', memo: '' } });
+    inl.v = ''; draw(); pump(); };
+}
+async function pump() {
+  if (run1) return; run1 = true; const bad = [];
+  try {
+    while (Q.length) {
+      const q = Q[0]; try { await call('save', { booking: q.b }); q.ok = true; } catch (e) { bad.push(md(q.d) + ' ' + q.t + '：' + e.message); if (!role) { Q = []; inl = null; toast('請重新登入，沒存到：' + bad.join('、')); return; } }
+      if (Q.length === 1 || !q.ok) { let N; try { N = await call('admin'); } catch { N = null; } while (ime) await new Promise(k => setTimeout(k, 150)); if (N) D = N; else if (q.ok) D.bookings.push({ ...q.b, id: 'tmp' + Date.now(), status: 'accepted', dueAt: '', reason: '', payId: '' }); }
+      else D.bookings.push({ ...q.b, id: 'tmp' + Date.now(), status: 'accepted', dueAt: '', reason: '', payId: '' });
+      Q.shift(); if (tab === 'cal' && !$('#dlg') && !ime) draw();
+    }
+  } finally { run1 = false; }
+  if (bad.length) toast('沒有存到：' + bad.join('、'));
+}
+addEventListener('beforeunload', e => { if (Q.length) e.preventDefault(); });
 function dayDlg(d) {
-  const o = CORE.day(D, d), x = dlg(`<form class="stack"><h2>${md(d)}</h2><p>已排 ${CORE.used(D, d)} 攤</p><label>當日攤位數 <small>空白＝平常的 ${D.settings.capacity} 攤</small><input name="cap" id="d-cap" type="number" min="0" max="99" value="${o.cap}"></label><label>說明 <small>攤商看得到，例如包場、活動</small><input id="d-note" name="note" maxlength="60" value="${esc(o.note)}"></label><label class="row"><input type="checkbox" id="d-closed" name="closed" ${o.closed ? 'checked' : ''}> 當天休市</label><div class="row"><button class="p">儲存</button><button type="button" id="d-add">新增這天的排班</button><button type="button" data-x>返回</button></div></form>`);
-  $('form', x).onsubmit = e => { e.preventDefault(); go(async () => { const f = obj(e.target); await act('setDay', { date: d, cap: f.cap, note: f.note, closed: !!f.closed }, '已儲存')(); x.close(); }, $('.p', x)); }; $('#d-add', x).onclick = () => edit(null, d);
+  const o = CORE.day(D, d), x = dlg(`<form class="stack"><h2>${md(d)}</h2><p>已排 ${CORE.used(D, d)} 攤</p><label>當日攤位數 <small>空白＝平常的 ${D.settings.capacity} 攤</small><input name="cap" id="d-cap" type="number" min="0" max="99" value="${o.cap}"></label><label>說明 <small>攤商看得到，例如包場、活動</small><input id="d-note" name="note" maxlength="60" value="${esc(o.note)}"></label><label class="row"><input type="checkbox" id="d-closed" name="closed" ${o.closed ? 'checked' : ''}> 當天休市</label><div class="row"><button class="p">儲存</button><button type="button" id="d-add">打這天的班表</button><button type="button" data-x>返回</button></div></form>`);
+  $('form', x).onsubmit = e => { e.preventDefault(); go(async () => { const f = obj(e.target); await act('setDay', { date: d, cap: f.cap, note: f.note, closed: !!f.closed }, '已儲存')(); x.close(); }, $('.p', x)); }; $('#d-add', x).onclick = () => typeIn(d);
+}
+/* 場主直接打班表：一行一攤，- 開頭是上一攤的同行攤商 */
+function typeIn(d) {
+  if (!d) { toast('這個月沒有可以排的日期'); return; }
+  const h = CORE.held(D, d), left = Math.max(0, CORE.cap(D, d) - CORE.used(D, d)), names = [...new Set(D.bookings.map(b => b.stall))];
+  const x = dlg(`<form class="stack"><div class="row sp"><h2>打班表</h2><label class="row">日期<input id="y-d" type="date" min="${CORE.addDays(D.today, 1)}" value="${d}" style="width:170px"></label></div><p>${md(d)}　已排 ${CORE.used(D, d)} 攤，剩 <b>${left}</b> 個空位</p>${h.length ? `<div class="chips">${h.map(b => `<span class="${b.status === 'paid' ? 'paid' : 'due'}">${esc(CORE.label(b))}</span>`).join('')}</div>` : ''}<label>一行打一攤<textarea id="y-t" rows="9" placeholder="圓滿甜甜圈&#10;港式滷味&#10;鮮蛤蠣 包3&#10;- 老墨餐車&#10;- 蔗一口甘蔗雞"></textarea></label><div class="chips" id="y-h"></div><p class="soft" id="y-n"></p><p class="soft">包多攤寫「包3」，同行攤商換行用 - 開頭。存檔後直接排入班表，顯示紅色未匯款。</p><div class="row"><button class="p" value="n">儲存，打下一天</button><button value="c">儲存</button><button type="button" data-x>關閉</button></div></form>`), T = $('#y-t', x);
+  const parse = () => { const o = []; T.value.split('\n').forEach(l => { l = l.trim(); if (!l) return; if (/^[-－–>]/.test(l) && o.length) { o.at(-1).partners.push(l.replace(/^[-－–>]\s*/, '')); return; } const m = /\s*包\s*(\d{1,2})\s*攤?$/.exec(l), f = /\s*包場$/.exec(l), stall = l.replace(m ? m[0] : f ? f[0] : /$^/, '').trim(), k = CORE.known(D, stall), c = k?.cat || CORE.guessCat(stall); o.push({ stall, spots: m ? +m[1] : f ? 12 : 1, partners: [], dates: [d], cat: D.settings.cats.includes(c) ? c : D.settings.cats.at(-1) }); }); return o; };
+  const hint = () => { const o = parse(), n = o.reduce((s, v) => s + v.spots, 0), seen = {}, dup = o.filter(v => h.some(b => b.stall === v.stall) || seen[v.stall] || !(seen[v.stall] = 1)).map(v => v.stall); $('#y-n', x).innerHTML = `輸入 ${n} 攤` + (n > left ? `，<span class="bad">超出 ${n - left} 攤</span>` : '') + (dup.length ? `，<span class="bad">重複：${esc(dup.join('、'))}</span>` : '');
+    const at = T.selectionStart, ln = T.value.slice(0, at).split('\n').pop().replace(/^[-－–>]\s*/, '').trim(), s = ln ? names.filter(v => v !== ln && v.toLowerCase().includes(ln.toLowerCase())).slice(0, 6) : []; $('#y-h', x).innerHTML = s.map(v => `<button type="button" data-v="${esc(v)}">${esc(v)}</button>`).join(''); };
+  T.oninput = hint; $('#y-h', x).onclick = e => { const v = e.target.dataset.v; if (!v) return; const at = T.selectionStart, a = T.value.lastIndexOf('\n', at - 1) + 1, z = (T.value.indexOf('\n', at) + 1 || T.value.length + 1) - 1, pre = /^[-－–>]\s*/.exec(T.value.slice(a, z))?.[0] || ''; T.value = T.value.slice(0, a) + pre + v + '\n' + T.value.slice(z).replace(/^\n/, ''); T.focus(); T.selectionStart = T.selectionEnd = a + (pre + v).length + 1; hint(); };
+  $('#y-d', x).onchange = e => { const v = e.target.value; if (!v || v <= D.today) return; if (T.value.trim()) { toast('請先儲存或清空這一天'); e.target.value = d; } else typeIn(v); };
+  $('form', x).onsubmit = e => { e.preventDefault(); const nx = e.submitter?.value === 'n'; go(async () => {
+    const l = parse(); if (l.length) { if (l.reduce((s, v) => s + v.spots, 0) > left) throw new Error('超出當天空位，請減少攤商，或先到日期調高攤位數'); const r = await call('importList', { direct: true, list: l }); await reload(); toast(`${md(d)} 已排入 ${r.count} 位` + (r.skip.length ? '；沒排入：' + r.skip.join('、') : '')); } else if (!nx) throw new Error('請先輸入攤商');
+    if (nx) { const n = CORE.addDays(d, 1); am = n.slice(0, 7); draw(); typeIn(n); } else x.close(); }, e.submitter); };
+  T.focus();
 }
 function detail(b) {
   const y = D.payments.find(p => p.id === b.payId), own = role === 'owner', row = (k, v) => v ? `<p><b>${k}</b>　${esc(v)}</p>` : '';
@@ -413,20 +571,37 @@ function edit(b, d) {
 }
 function rev() {
   const pend = by('pending'), ds = [...new Set(pend.map(b => b.date))].sort(), s = $('#sec'); pick = new Set([...pick].filter(i => pend.some(b => b.id === i)));
-  s.innerHTML = `<div class="row sp"><h2>${pend.length ? pend.length + ' 筆報名待審核' : '沒有待審核的報名'}</h2>${pend.length ? '<button id="auto">自動排班建議</button>' : ''}</div>${pend.length ? `<p class="soft">自動建議會依報名順序勾選，同一天同類最多 ${D.settings.maxPerCat} 攤，也不會超過名額。勾選後仍由你決定。</p>` : ''}` + ds.map(d => {
+  s.innerHTML = `<div class="row sp"><h2>${pend.length ? pend.length + ' 筆報名待審核' : '沒有待審核的報名'}</h2><div class="row"><button id="imp" ${pend.length ? '' : 'class="p"'}>貼上留言報名</button>${pend.length ? '<button id="auto">自動排班建議</button>' : ''}</div></div>${pend.length ? `<p class="soft">自動建議會依報名順序勾選，同一天同類最多 ${D.settings.maxPerCat} 攤，也不會超過名額。勾選後仍由你決定。</p>` : ''}` + ds.map(d => {
     const left = CORE.cap(D, d) - CORE.used(D, d), h = CORE.held(D, d);
     return `<div class="box"><div class="row sp"><h2>${md(d)}</h2><span class="tag">剩 ${left} 個空位</span></div><div class="chips" style="margin:8px 0">${h.map(b => `<span>${esc(CORE.label(b))}　${esc(b.cat)}</span>`).join('') || '<span>當天還沒有攤商</span>'}</div>${pend.filter(b => b.date === d).sort((a, b) => a.createdAt < b.createdAt ? -1 : 1).map(b => { const same = [...h, ...pend.filter(x => x.date === d && pick.has(x.id) && x.id !== b.id)].filter(x => x.cat === b.cat && b.cat !== '其他'); return `<label class="item"><input type="checkbox" data-p="${esc(b.id)}" id="r-${esc(b.id)}" ${pick.has(b.id) ? 'checked' : ''}><div><h3>${esc(CORE.label(b))} <span class="tag">${esc(b.cat)}</span></h3><p style="font-weight:400">${esc(b.items)}</p><p class="soft">${esc([b.type, b.name, b.phone, b.line && 'LINE ' + b.line, b.memo].filter(Boolean).join('，'))}</p>${b.partners ? `<p class="soft">同行：${esc(b.partners)}</p>` : ''}</div><div>${sug[b.id]?.why ? `<span class="bad">${esc(sug[b.id].why)}</span>` : same.length ? `<span class="bad">同類：${esc(same.map(x => x.stall).join('、'))}</span>` : ''}</div></label>`; }).join('')}</div>`;
   }).join('') + (pend.length ? `<div class="row" style="position:sticky;bottom:0;background:var(--bg);padding:12px 0"><button class="p" id="ok" ${pick.size ? '' : 'disabled'}>錄取 ${pick.size} 筆</button><button class="d" id="no" ${pick.size ? '' : 'disabled'}>不錄取 ${pick.size} 筆</button></div>` : '');
   s.onclick = null; s.onchange = e => { const i = e.target.dataset.p; if (i) { e.target.checked ? pick.add(i) : pick.delete(i); draw(); $('#r-' + CSS.escape(i))?.focus(); } };
-  if (!pend.length) return; $('#auto').onclick = () => { sug = {}; ds.forEach(d => Object.assign(sug, CORE.suggest(D, d))); pick = new Set(Object.keys(sug).filter(i => sug[i].ok)); draw(); toast('建議錄取 ' + pick.size + ' 筆，請核對品項'); };
+  $('#imp').onclick = imp; if (!pend.length) return; $('#auto').onclick = () => { sug = {}; ds.forEach(d => Object.assign(sug, CORE.suggest(D, d))); pick = new Set(Object.keys(sug).filter(i => sug[i].ok)); draw(); toast('建議錄取 ' + pick.size + ' 筆，請核對品項'); };
   $('#ok').onclick = e => go(async () => { await call('accept', { ids: [...pick] }); pick.clear(); sug = {}; tab = 'due'; await reload(); toast('已錄取。請在這裡複製通知傳給攤商'); }, e.target);
   $('#no').onclick = () => ask('不錄取這 ' + pick.size + ' 筆？', [...pick].map(i => bk(i)).map(b => md(b.date) + ' ' + b.stall).join('\n'), '確定不錄取', r => act('reject', { ids: [...pick], reason: r }, '已更新')(), '原因（選填，攤商看得到）');
 }
+const payUrl = () => DEMO ? 'https://elybuy99-cpu.github.io/market-booking/pay.html' : new URL('pay.html', location.href).href;
+let ctext = '';
+function imp() {
+  const nm = D.settings.openMonths.filter(m => m >= D.today.slice(0, 7)), ms = nm.length ? nm : [D.today.slice(0, 7)]; let L = [];
+  const x = dlg(`<div class="stack"><h2>貼上留言報名</h2><label>把 LINE 或臉書留言整段貼上<textarea id="i-t" rows="7" placeholder="圓滿甜甜圈 2/8、2/21&#10;港式滷味 2/6 2/13&#10;鮮蛤蠣 包12 2/22">${esc(ctext)}</textarea></label><label>只寫「5號」時，算哪個月<select id="i-m">${ms.map(m => `<option value="${m}" ${m === am ? 'selected' : ''}>${mName(m)}</option>`).join('')}</select></label><div class="row"><button class="p" id="i-p">整理留言</button><button data-x>返回</button></div><div id="i-r" class="stack"></div></div>`); x.style.width = 'min(760px,calc(100vw - 24px))';
+  $('#i-t', x).oninput = e => ctext = e.target.value;
+  const show = lost => {
+    const free = o => o.dates.filter(d => !o.off.has(d) && !CORE.block(D, o.stall, d, o.spots, D.today)), tot = L.reduce((n, o) => n + free(o).length, 0);
+    $('#i-r', x).innerHTML = `<h3>整理出 ${L.length} 位攤商，可匯入 ${tot} 筆</h3><p class="soft">請核對攤名和日期。點日期可取消或加回。</p>` + L.map((o, i) => `<div class="box stack"><p class="soft pre">留言：${esc(o.raw)}</p><div class="g2"><label>攤位名稱 ${CORE.known(D, o.stall) ? '<span class="tag paid">排過班</span>' : '<span class="tag">新攤商</span>'}<input data-f="stall" data-i="${i}" id="i-s${i}" value="${esc(o.stall)}"></label><label>類別<select data-f="cat" data-i="${i}" id="i-c${i}">${opts(D.settings.cats, o.cat)}</select></label><label>攤位數<input data-f="spots" data-i="${i}" id="i-n${i}" type="number" min="1" max="30" value="${o.spots}"></label></div><div class="row">${o.dates.map(d => { const w = CORE.block(D, o.stall, d, o.spots, D.today), on = !w && !o.off.has(d); return `<button data-i="${i}" data-d="${d}" aria-pressed="${on}" class="${on ? 'p' : ''}" ${w ? 'disabled' : ''}>${md(d)}${w ? ' ' + w : ''}</button>`; }).join('')}</div></div>`).join('') + (lost.length ? `<div class="box"><h3 class="bad">這幾行沒有整理成報名</h3><p class="pre">${esc(lost.join('\n'))}</p></div>` : '') + (tot ? `<button class="p" id="i-ok">匯入 ${tot} 筆到待審核</button><button id="i-dr">直接排入班表</button>` : '');
+    $('#i-r', x).onchange = e => { const k = e.target.dataset; if (!k.f) return; L[k.i][k.f] = k.f === 'spots' ? Math.max(1, +e.target.value || 1) : e.target.value.trim(); if (k.f === 'stall') cat(L[k.i]); show(lost); };
+    $('#i-r', x).onclick = e => { const k = e.target.dataset; if (k?.d) { const s = L[k.i].off; s.has(k.d) ? s.delete(k.d) : s.add(k.d); show(lost); } };
+    const send = direct => e => go(async () => { if (L.some(o => free(o).length && !o.stall)) throw new Error('有攤位名稱是空的'); const r = await call('importList', { direct, list: L.map(o => ({ stall: o.stall, cat: o.cat, items: o.items, line: o.line, spots: o.spots, dates: free(o) })).filter(o => o.dates.length) }); ctext = ''; await reload(); x.close(); toast((direct ? '已排入 ' + r.count + ' 筆' : '已匯入 ' + r.count + ' 筆，請核對品項後錄取') + (r.skip.length ? '；略過 ' + r.skip.join('、') : '')); }, e.target); if ($('#i-ok', x)) { $('#i-ok', x).onclick = send(false); $('#i-dr', x).onclick = send(true); }
+  };
+  const cat = o => { const k = CORE.known(D, o.stall), c = k?.cat || CORE.guessCat(o.stall + ' ' + (o.items || '')); o.cat = D.settings.cats.includes(c) ? c : D.settings.cats.at(-1); };
+  $('#i-p', x).onclick = () => { const r = CORE.parseComments($('#i-t', x).value, D.today, $('#i-m', x).value); L = r.list; L.forEach(o => { o.off = new Set(); cat(o); }); show(r.lost); if (!L.length) toast('沒有找到日期，請確認留言裡有寫日期'); };
+}
 function due(ms, own) {
   const g = CORE.byPerson(by('accepted')).sort((a, b) => a[0].dueAt < b[0].dueAt ? -1 : 1), s = $('#sec'), late = by('accepted').filter(b => b.overdue).length;
-  s.innerHTML = `<h2>${g.length ? g.length + ' 位攤商待匯款' + (late ? '，' + late + ' 筆逾期' : '') : '沒有待匯款的攤商'}</h2>` + g.map((a, i) => `<div class="item n"><div><h3>${esc(a[0].stall)} ${a.some(b => b.overdue) ? '<span class="tag due">逾期</span>' : ''}</h3><p>${a.map(b => md(b.date)).join('、')}，共 ${nt(a.reduce((n, b) => n + +b.amount, 0))}</p><p class="soft">${md(a.map(b => b.dueAt).sort()[0])} 前匯款${a[0].line ? '，LINE ' + esc(a[0].line) : ''}${a[0].phone ? '，' + esc(a[0].phone) : '，未留手機'}　${a.every(b => b.notified) ? '已通知' : '<span class="bad">尚未通知</span>'}</p>${a[0].reason ? `<p class="bad">${esc(a[0].reason)}</p>` : ''}</div><div class="row"><button data-n="${i}" class="p">通知攤商</button>${own ? `<button data-e="${i}">延長期限</button><button class="d" data-c="${i}">釋出名額</button>` : `<button data-r="${i}">登錄已入帳</button>`}</div></div>`).join('');
-  s.onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset, a = g[k.n ?? k.e ?? k.c ?? k.r], ids = a.map(x => x.id);
-    if (k.n) { const t = CORE.acceptText(D, a), x = dlg(`<div class="stack"><h2>通知 ${esc(a[0].stall)}</h2><textarea id="msg" rows="13" readonly>${esc(t)}</textarea>${D.settings.bankInfo ? '' : '<p class="bad">設定裡還沒有匯款帳戶。</p>'}<div class="row"><button class="p" id="cp">複製並標記已通知</button><button data-x>返回</button></div></div>`); $('#cp', x).onclick = ev => go(async () => { await copy($('#msg', x).value); await act('notified', { ids })(); x.close(); toast('已複製，貼到 LINE 傳給攤商'); }, ev.target); }
+  s.innerHTML = `<h2>${g.length ? g.length + ' 位攤商待匯款' + (late ? '，' + late + ' 筆逾期' : '') : '沒有待匯款的攤商'}</h2><div class="box row sp"><div><b>匯款頁連結</b><p class="soft" style="overflow-wrap:anywhere">${esc(payUrl())}</p></div><button id="cpp" class="p">複製連結</button></div>` + g.map((a, i) => `<div class="item n"><div><h3>${esc(a[0].stall)} ${a.some(b => b.overdue) ? '<span class="tag due">逾期</span>' : ''}</h3><p>${a.map(b => md(b.date)).join('、')}，共 ${nt(a.reduce((n, b) => n + +b.amount, 0))}</p><p class="soft">${md(a.map(b => b.dueAt).sort()[0])} 前匯款${a[0].line ? '，LINE ' + esc(a[0].line) : ''}${a[0].phone ? '，' + esc(a[0].phone) : '，未留手機'}　${a.every(b => b.notified) ? '已通知' : '<span class="bad">尚未通知</span>'}</p>${a[0].reason ? `<p class="bad">${esc(a[0].reason)}</p>` : ''}</div><div class="row"><button data-n="${i}" class="p">通知攤商</button>${own ? `<button data-e="${i}">延長期限</button><button class="d" data-c="${i}">釋出名額</button>` : `<button data-r="${i}">登錄已入帳</button>`}</div></div>`).join('');
+  $('#cpp').onclick = () => copy(payUrl());
+  s.onclick = e => { const b = e.target.closest('button'); if (!b || b.id) return; const k = b.dataset, a = g[k.n ?? k.e ?? k.c ?? k.r], ids = a.map(x => x.id);
+    if (k.n) { const t = CORE.acceptText(D, a, D.settings.siteUrl || (DEMO ? '' : new URL('./', location.href).href)), x = dlg(`<div class="stack"><h2>通知 ${esc(a[0].stall)}</h2><textarea id="msg" rows="13" readonly>${esc(t)}</textarea>${D.settings.bankInfo ? '' : '<p class="bad">設定裡還沒有匯款帳戶。</p>'}<div class="row"><button class="p" id="cp">複製並標記已通知</button><button data-x>返回</button></div></div>`); $('#cp', x).onclick = ev => go(async () => { await copy($('#msg', x).value); await act('notified', { ids })(); x.close(); toast('已複製，貼到 LINE 傳給攤商'); }, ev.target); }
     if (k.e) go(act('extend', { ids }, '期限已重新計算 ' + D.settings.payDays + ' 天'), b);
     if (k.c) ask('釋出 ' + a[0].stall + ' 的名額？', a.map(x => md(x.date)).join('、') + '\n排班會取消，其他攤商可以報名。', '釋出名額', async () => { for (const id of ids) await call('cancel', { id, reason: '逾期未匯款' }); await reload(); toast('名額已釋出'); });
     if (k.r) { const x = dlg(`<form class="stack"><h2>登錄 ${esc(a[0].stall)} 已入帳</h2><p>攤商沒有上傳證明、但款項已收到時使用。</p>${a.map(b => `<label class="row"><input type="checkbox" checked value="${esc(b.id)}" data-q> ${md(b.date)} ${nt(b.amount)}</label>`).join('')}<div class="g2"><label>匯入日<input name="receivedOn" id="x-on" type="date" max="${D.today}" value="${D.today}" required></label><label>末五碼 <small>選填</small><input id="x-l5" name="last5" maxlength="5" inputmode="numeric"></label></div><label>說明 <small>選填</small><input id="x-memo" name="memo"></label><div class="row"><button class="p">確認已入帳</button><button type="button" data-x>返回</button></div></form>`); $('form', x).onsubmit = ev => { ev.preventDefault(); go(async () => { await act('direct', { ...obj(ev.target), ids: $$('[data-q]:checked', x).map(c => c.value) }, '班表已改為已匯款')(); x.close(); }, $('.p', x)); }; }
@@ -434,34 +609,35 @@ function due(ms, own) {
 }
 function pay(ms, own) {
   const w = D.payments.filter(y => y.status === 'waiting'), done = D.payments.filter(y => y.status === 'confirmed').slice(-30).reverse(), s = $('#sec'), good = w.filter(y => hits[y.id] && +y.amount === +y.expected);
-  s.innerHTML = `<h2>${w.length ? w.length + ' 筆匯款待核對' : '沒有待核對的匯款'}</h2>${own ? '<p class="soft">確認入帳需用會計密碼登入。</p>' : w.length ? `<details class="box" ${Object.keys(hits).length ? 'open' : ''}><summary style="font-weight:700;cursor:pointer;min-height:32px">貼上銀行明細，自動比對</summary><div class="stack" style="margin-top:8px"><label>從網銀複製入帳明細，一筆一行<textarea id="bank" rows="4"></textarea></label><div class="row"><button id="mt">比對末五碼與金額</button>${good.length ? `<button class="p" id="all">確認 ${good.length} 筆符合</button>` : ''}</div><p class="soft">明細只在這台裝置比對，不會上傳。</p></div></details>` : ''}` + w.map(y => { const bs = y.ids.split(',').map(bk).filter(Boolean), eq = +y.amount === +y.expected; return `<div class="item n"><div><h3>${esc(y.stall)} ${hits[y.id] ? '<span class="tag paid">銀行明細符合</span>' : ''}</h3><p class="big">${nt(y.amount)}　末五碼 ${esc(y.last5)}</p><p class="${eq ? 'soft' : 'bad'}">應匯 ${nt(y.expected)}${eq ? '，金額相符' : '，差 ' + nt(Math.abs(y.amount - y.expected))}</p><p>${bs.map(b => md(b.date) + (b.stall !== y.stall ? ' ' + esc(b.stall) : '')).join('、')}，攤商填 ${md(y.paidOn)} 匯款</p></div><div class="row"><button data-i="${esc(y.id)}">看證明</button>${own ? '' : `<button class="p" data-k="${esc(y.id)}">確認入帳</button><button class="d" data-z="${esc(y.id)}">退回</button>`}</div></div>`; }).join('') + `<h2 style="margin-top:32px">最近確認</h2>` + (done.map(y => `<div class="item n"><div><h3>${esc(y.stall)}</h3><p class="soft">匯入日 ${md(y.receivedOn)}${y.last5 ? '，末五碼 ' + esc(y.last5) : ''}</p></div><b>${nt(y.amount)}</b></div>`).join('') || '<p class="soft">確認入帳後會列在這裡。</p>');
+  const mb = D.bookings.filter(b => b.date.startsWith(am)), tot = st => nt(mb.filter(b => st.includes(b.status)).reduce((n, b) => n + +b.amount, 0));
+  s.innerHTML = `<div class="box stack"><div class="row sp"><h2>${mName(am)}收款</h2>${mSel(ms)}</div><div class="g2">${[['應收', ['accepted', 'submitted', 'paid']], ['已入帳', ['paid']], ['待對帳', ['submitted']], ['未匯款', ['accepted']]].map(k => `<div><p class="soft">${k[0]}</p><p class="big">${tot(k[1])}</p></div>`).join('')}</div></div><h2>${w.length ? w.length + ' 筆匯款待核對' : '沒有待核對的匯款'}</h2>${own ? '<p class="soft">場主可以查看和比對，確認入帳由會計操作。</p>' : ''}${w.length ? `<details class="box" ${Object.keys(hits).length ? 'open' : ''}><summary style="font-weight:700;cursor:pointer;min-height:32px">貼上銀行明細，自動比對</summary><div class="stack" style="margin-top:8px"><label>從網銀複製入帳明細，一筆一行<textarea id="bank" rows="4"></textarea></label><div class="row"><button id="mt">比對末五碼與金額</button>${good.length && !own ? `<button class="p" id="all">確認 ${good.length} 筆符合</button>` : ''}</div><p class="soft">明細只在這台裝置比對，不會上傳。</p></div></details>` : ''}` + w.map(y => { const bs = y.ids.split(',').map(bk).filter(Boolean), eq = +y.amount === +y.expected; return `<div class="item n"><div><h3>${esc(y.stall)} ${hits[y.id] ? '<span class="tag paid">銀行明細符合</span>' : ''}</h3><p class="big">${nt(y.amount)}　末五碼 ${esc(y.last5)}</p><p class="${eq ? 'soft' : 'bad'}">應匯 ${nt(y.expected)}${eq ? '，金額相符' : '，差 ' + nt(Math.abs(y.amount - y.expected))}</p><p>${bs.map(b => md(b.date) + (b.stall !== y.stall ? ' ' + esc(b.stall) : '')).join('、')}，攤商填 ${md(y.paidOn)} 匯款</p></div><div class="row"><button data-i="${esc(y.id)}">看證明</button>${own ? '' : `<button class="p" data-k="${esc(y.id)}">確認入帳</button><button class="d" data-z="${esc(y.id)}">退回</button>`}</div></div>`; }).join('') + `<h2 style="margin-top:32px">最近確認</h2>` + (done.map(y => `<div class="item n"><div><h3>${esc(y.stall)}</h3><p class="soft">匯入日 ${md(y.receivedOn)}，${y.ids.split(',').map(bk).filter(Boolean).map(b => md(b.date)).join('、')}${y.last5 ? '，末五碼 ' + esc(y.last5) : ''}</p></div><b>${nt(y.amount)}</b></div>`).join('') || '<p class="soft">確認入帳後會列在這裡。</p>');
   if ($('#mt')) $('#mt').onclick = () => { hits = CORE.matchBank($('#bank').value, w); const n = Object.keys(hits).length; draw(); toast(n ? n + ' 筆符合' : '沒有符合的匯款，請逐筆核對'); };
   const conf = l => { const x = dlg(`<form class="stack"><h2>確認 ${l.length} 筆入帳</h2><p>${l.map(y => esc(y.stall) + ' ' + nt(y.amount)).join('<br>')}</p>${l.some(y => +y.amount !== +y.expected) ? '<p class="bad">金額與應匯不同，請確認要接受。</p>' : ''}<label>匯入日<input id="c-on" name="on" type="date" max="${D.today}" value="${l[0].paidOn}" required></label><div class="row"><button class="p">確認，班表改為已匯款</button><button type="button" data-x>返回</button></div></form>`); $('form', x).onsubmit = e => { e.preventDefault(); go(async () => { const on = $('#c-on').value; await call('confirm', { list: l.map(y => ({ id: y.id, receivedOn: on })) }); hits = {}; await reload(); x.close(); toast('班表已改為已匯款'); }, $('.p', x)); }; };
   if ($('#all')) $('#all').onclick = () => conf(good);
-  s.onclick = e => { const k = e.target.dataset || {}; if (k.k) conf(w.filter(y => y.id === k.k)); if (k.z) ask('退回這筆匯款資料？', '攤商會看到原因，並可重新上傳。', '退回', r => act('sendBack', { id: k.z, reason: r }, '已退回')(), '退回原因'); if (k.i) go(async () => { const d = await call('proof', { id: k.i }); if (!/^data:image\//.test(d)) throw new Error('無法顯示'); dlg(`<div class="stack"><h2>匯款證明</h2><img alt="匯款證明" src="${esc(d)}"><button data-x>關閉</button></div>`); }, e.target); };
+  s.onclick = e => { const k = e.target.dataset || {}; if (k.m) { am = k.m; draw(); } if (k.k) conf(w.filter(y => y.id === k.k)); if (k.z) ask('退回這筆匯款資料？', '攤商會看到原因，並可重新上傳。', '退回', r => act('sendBack', { id: k.z, reason: r }, '已退回')(), '退回原因'); if (k.i) go(async () => { const d = await call('proof', { id: k.i }); if (!/^data:image\//.test(d)) throw new Error('無法顯示'); dlg(`<div class="stack"><h2>匯款證明</h2><img alt="匯款證明" src="${esc(d)}"><button data-x>關閉</button></div>`); }, e.target); };
 }
 function set() {
-  const s = D.settings, nx = [...Array(6)].map((_, i) => { const x = new Date(Date.UTC(+D.today.slice(0, 4), +D.today.slice(5, 7) - 1 + i, 1)); return x.toISOString().slice(0, 7); }), ms = [...new Set([...s.openMonths, ...nx])].sort();
+  const s = D.settings, nx = next12(), ms = [...new Set([...s.openMonths, ...nx])].sort();
   $('#sec').onclick = null; $('#sec').innerHTML = `<form id="sf" class="stack" style="max-width:760px"><h2>設定</h2><fieldset class="box" style="border:0;margin:0"><h3>開放報名的月份</h3><div class="row">${ms.map(m => `<label class="row" style="min-height:44px;margin-right:12px"><input type="checkbox" id="m-${m}" data-om="${m}" ${s.openMonths.includes(m) ? 'checked' : ''}> ${mName(m)}</label>`).join('')}</div></fieldset>
   <div class="g2"><label>市集名稱<input id="s-n" name="marketName" value="${esc(s.marketName)}" required></label><label>地點<input id="s-p" name="place" value="${esc(s.place)}"></label><label>每日攤位數<input id="s-c" name="capacity" type="number" min="1" max="99" value="${s.capacity}"></label><label>錄取後幾天內匯款<input id="s-d" name="payDays" type="number" min="1" max="60" value="${s.payDays}"></label><label>同類建議上限<input id="s-m" name="maxPerCat" type="number" min="1" max="99" value="${s.maxPerCat}"></label></div>
   <label>攤位類型與日租 <small>一行一種，用逗號隔開租金</small><textarea id="s-t" name="types" rows="3">${esc(s.types.map(t => t.name + ',' + t.price).join('\n'))}</textarea></label><label>品項類別<textarea id="s-g" name="cats" rows="2">${esc(s.cats.join('、'))}</textarea></label>
   <label>匯款帳戶 <small>錄取後的攤商才看得到</small><textarea id="s-b" name="bankInfo" rows="3" placeholder="銀行、戶名、帳號">${esc(s.bankInfo)}</textarea></label><label>攤商聯絡方式 <small>例如 LINE 官方帳號</small><input id="s-l" name="contact" value="${esc(s.contact)}"></label><label>報名網址 <small>會放進錄取通知</small><input id="s-u" name="siteUrl" type="url" value="${esc(s.siteUrl)}"></label>
-  <label class="row"><input type="checkbox" id="s-s" name="showPay" ${s.showPay ? 'checked' : ''}> 攤商頁也顯示紅色／藍紫色匯款狀態</label><button class="p">儲存設定</button></form>`;
+  <label class="row"><input type="checkbox" id="s-s" name="showPay" ${s.showPay ? 'checked' : ''}> 攤商頁也顯示淺紅／淺藍匯款狀態</label><button class="p">儲存設定</button></form>`;
   $('#sf').onsubmit = e => { e.preventDefault(); go(async () => { const f = obj(e.target); f.showPay = !!f.showPay; f.openMonths = $$('[data-om]:checked').map(c => c.dataset.om); f.types = f.types.split('\n').filter(x => x.trim()).map(l => { const i = Math.max(l.lastIndexOf(','), l.lastIndexOf('，')); if (i < 0) throw new Error('攤位類型請寫成：名稱,租金'); return { name: l.slice(0, i), price: l.slice(i + 1).trim() }; }); await act('settings', { settings: f }, '設定已儲存')(); }, $('#sf .p')); };
 }
 
 /* ================= 啟動 ================= */
 if (DEMO) {
   const files = async () => {
-    const F = [['code', 'Code.txt', '後端 Code.gs', '貼到試算表的「擴充功能 → Apps Script」，蓋掉原本內容。最上方填兩組密碼，執行 setup，再部署為網頁應用程式（執行身分：我；存取權：所有人）。'], ['idx', 'index.txt', '攤商頁 index.html', '在 GitHub repo 按「Add file → Create new file」，檔名填 index.html，貼上後存檔。'], ['adm', 'admin.txt', '後台 admin.html', '同樣新增檔案，檔名填 admin.html，貼上後存檔。最後到 Settings → Pages 開啟網頁。']], T = {};
+    const F = [['code', 'Code.txt', '後端 Code.gs', '貼到試算表的「擴充功能 → Apps Script」，蓋掉原本內容。最上方填兩組密碼，執行 setup，再部署為網頁應用程式（執行身分：我；存取權：所有人）。'], ['idx', 'index.txt', '攤商頁 index.html', '在 GitHub repo 按「Add file → Create new file」，檔名填 index.html，貼上後存檔。'], ['adm', 'admin.txt', '後台 admin.html', '同樣新增檔案，檔名填 admin.html，貼上後存檔。最後到 Settings → Pages 開啟網頁。'], ['pay', 'pay.txt', '匯款頁 pay.html', '在 GitHub 新增檔案，檔名填 pay.html，貼上後存檔。這個網址給攤商上傳匯款證明。'], ['feb', 'feb.txt', '二月班表匯入與更正', '在 Apps Script 左側「檔案」旁按 + → 指令碼，貼上後存檔。上方函式選 importFebruary 按執行，只要一次，不用重新部署。']], T = {};
     $('#app').innerHTML = head('安裝檔案', '按複製，貼到對應的位置') + `<main class="w stack" style="padding-block:28px;max-width:820px">${F.map(([k, , t, d], i) => `<div class="box stack">${i === 1 ? '<label>Apps Script 網址 <small>已填好，會自動放進下面兩個網頁</small><input id="u-api" type="url" value="https://script.google.com/macros/s/AKfycbzNP3FGZqlabGOxvjWJmd-fMocVY235gj_nLHlNwGLnprOrBeaQ_ChhlOKyBGakPd0hHw/exec" placeholder="https://script.google.com/macros/s/…/exec"></label>' : ''}<h2>${t}</h2><p>${d}</p><button class="p" id="c-${k}" data-c="${k}" disabled>載入中…</button><textarea id="t-${k}" rows="4" readonly hidden aria-label="${t}"></textarea></div>`).join('')}</main>`;
-    const fill = k => { const u = $('#u-api').value.trim(); if (k === 'code') return T[k]; if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)) throw new Error('請先貼上 /exec 結尾的 Apps Script 網址'); return T[k].replace(/const API_URL = "[^"]*";/, 'const API_URL = "' + u + '";'); };
+    const fill = k => { const u = $('#u-api').value.trim(); if (k === 'code' || k === 'feb') return T[k]; if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)) throw new Error('請先貼上 /exec 結尾的 Apps Script 網址'); return T[k].replace(/const API_URL = "[^"]*";/, 'const API_URL = "' + u + '";'); };
     $('main').onclick = async e => { const k = e.target.dataset.c; if (!k) return; let t; try { t = fill(k); } catch (x) { toast(x.message); $('#u-api').focus(); return; } try { await navigator.clipboard.writeText(t); toast('已複製，可以貼上了'); } catch { const a = $('#t-' + k); a.value = t; a.hidden = false; a.focus(); a.select(); toast('請在框內全選後複製'); } };
     await Promise.all(F.map(async ([k, f]) => { const b = $('#c-' + k); try { const r = await fetch(f); if (!r.ok) throw 0; T[k] = await r.text(); b.disabled = false; b.textContent = '複製全部程式碼'; } catch { b.textContent = '載入失敗，請重新整理'; } }));
   };
-  const sw = async v => { $$('.demo button').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === v)); role = v === 'vendor' || v === 'files' ? '' : v; await (v === 'files' ? files() : v === 'vendor' ? vendor() : reload()); scrollTo(0, 0); };
+  const sw = async v => { $$('.demo button').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === v)); role = v === 'vendor' || v === 'files' || v === 'pay' ? '' : v; await (v === 'files' ? files() : v === 'pay' ? payPage() : v === 'vendor' ? vendor() : reload()); scrollTo(0, 0); };
   $('.demo').onclick = e => { const v = e.target.dataset.r; if (v) go(() => sw(v)); }; sw('owner').catch(e => toast(e.message));
-} else if (VIEW === 'admin') login(); else vendor().catch(e => { $('#app').innerHTML = head('市集攤商報名', '') + `<main class="w" style="padding-block:28px"><h2>${esc(e.message)}</h2></main>`; });
+} else if (VIEW === 'admin') login(); else (VIEW === 'pay' ? payPage() : vendor()).catch(e => { $('#app').innerHTML = head('市集攤商報名', '') + `<main class="w" style="padding-block:28px"><h2>${esc(e.message)}</h2></main>`; });
 }
 
 </script></body></html>

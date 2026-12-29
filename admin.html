@@ -47,6 +47,7 @@ dialog{border:0;border-radius:14px;padding:20px;width:min(560px,calc(100vw - 24p
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .stall{display:block;width:100%;text-align:left;padding:14px 16px;border:2px solid var(--line)}.stall:hover{border-color:var(--brand)}.stall b{display:block;font-size:19px}.stall span{font-weight:400;color:var(--soft)}
 .item>.tag{justify-self:start}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:8px;background:var(--brand);color:#fff;font-weight:700;text-decoration:none}dialog img{border:1px solid var(--line)}
 </style></head><body>
 <div id="app"></div>
 <script>
@@ -499,14 +500,41 @@ function draw() {
 }
 function cal(ms, own) {
   const s = $('#sec'), all = D.bookings.filter(b => b.date.startsWith(am) && ['accepted', 'submitted', 'paid'].includes(b.status)), un = all.filter(b => b.status !== 'paid'), sum = a => a.reduce((n, b) => n + +b.amount, 0), free = dates(am).filter(d => d > D.today).reduce((n, d) => n + Math.max(0, CORE.cap(D, d) - CORE.used(D, d)), 0);
-  s.innerHTML = `<div class="row sp"><div class="row"><h2>${mName(am)}班表</h2>${mSel(ms)}</div><div class="row"><input id="q" type="search" aria-label="搜尋攤商" placeholder="搜尋攤商" value="${esc(q)}" style="width:170px">${own ? '<button class="p" id="typ">打班表</button><button id="add">新增單筆</button>' : ''}</div></div>
+  s.innerHTML = `<div class="row sp"><div class="row"><h2>${mName(am)}班表</h2>${mSel(ms)}</div><div class="row"><input id="q" type="search" aria-label="搜尋攤商" placeholder="搜尋攤商" value="${esc(q)}" style="width:170px">${own ? '<button id="shot">截圖整月</button><button class="p" id="typ">打班表</button><button id="add">新增單筆</button>' : ''}</div></div>
   ${own ? `<div class="box row sp"><b>${D.settings.openMonths.includes(am) ? '攤商現在可以報名 ' + mName(am) : mName(am) + ' 尚未開放，攤商看不到也不能報名'}</b><button id="opn" ${D.settings.openMonths.includes(am) ? '' : 'class="p"'}>${D.settings.openMonths.includes(am) ? '關閉報名' : '開放報名'}</button></div>` : ''}<div class="row"><span class="tag paid">已匯款 ${nt(sum(all) - sum(un))}</span><span class="tag due">未匯款 ${nt(sum(un))}</span><span class="tag">剩 ${free} 個空位</span></div><div class="sc" tabindex="0" aria-label="月班表"><div class="month">${[...WD].map(x => `<i>週${x}</i>`).join('')}${'<div class="e"></div>'.repeat(lead(am))}${dates(am).map(d => { const o = CORE.day(D, d), left = CORE.cap(D, d) - CORE.used(D, d), w = by('pending').filter(b => b.date === d).length;
     const wt = Q.filter(x => x.d === d); return `<div class="day ${d === D.today ? 'today' : ''} ${own && d >= D.today ? 'can' : ''}" data-day="${d}"><button data-d="${d}" ${own ? '' : 'disabled style="opacity:1"'}><b>${+d.slice(8)}</b><span>${o.closed ? '休市' : left > 0 ? '剩 ' + left : left < 0 ? '超出 ' + -left : '額滿'}${w ? '・' + w + ' 待審' : ''}</span></button>${CORE.held(D, d).map(b => { const c = b.status === 'paid' ? '' : 'due', ps = CORE.list(b.partners); return `<button class="pill ${c}" data-b="${esc(b.id)}" data-n="${esc(b.stall)}">${esc(CORE.label(b))}${b.status === 'submitted' ? ' <small>待對帳</small>' : b.overdue ? ' <small>逾期</small>' : ''}</button>` + ps.map(x => `<button class="pill sub ${c}" data-b="${esc(b.id)}" data-n="${esc(x)}">${esc(x)}</button>`).join(''); }).join('')}${wt.map(x => `<span class="pill due wait">${esc(x.t)} <small>儲存中</small></span>`).join('')}${own && inl?.d === d ? inForm(d) : own && d >= D.today && !o.closed && left > 0 ? '<span class="plus">＋ 加攤商</span>' : ''}</div>`; }).join('')}</div></div><p class="soft">淺紅色是未匯款，淺藍色是已匯款。縮排的是包場的同行攤商。${own ? '點日期那格就能直接打攤名，按 Enter 加入；點攤商可看資料與修改。' : ''}</p>`;
-  const f = () => { q = $('#q').value.trim(); $$('.pill').forEach(p => p.style.visibility = !q || p.dataset.n.toLowerCase().includes(q.toLowerCase()) ? '' : 'hidden'); }; $('#q').oninput = f; f(); if ($('#opn')) $('#opn').onclick = e => go(openM(am, !D.settings.openMonths.includes(am)), e.target); if ($('#add')) { $('#add').onclick = () => edit(); $('#typ').onclick = () => typeIn(dates(am).find(d => d > D.today && CORE.cap(D, d) > CORE.used(D, d)) || dates(am).find(d => d > D.today)); }
+  const f = () => { q = $('#q').value.trim(); $$('.pill').forEach(p => p.style.visibility = !q || p.dataset.n.toLowerCase().includes(q.toLowerCase()) ? '' : 'hidden'); }; $('#q').oninput = f; f(); if ($('#opn')) $('#opn').onclick = e => go(openM(am, !D.settings.openMonths.includes(am)), e.target); if ($('#shot')) $('#shot').onclick = e => go(() => shot(am), e.target); if ($('#add')) { $('#add').onclick = () => edit(); $('#typ').onclick = () => typeIn(dates(am).find(d => d > D.today && CORE.cap(D, d) > CORE.used(D, d)) || dates(am).find(d => d > D.today)); }
   s.onclick = e => { const b = e.target.closest('button'), cell = e.target.closest('.day');
     if (own && cell && !e.target.closest('.inl') && (!b || b.dataset.d)) { const d = cell.dataset.day, o = CORE.day(D, d); if (d < D.today || o.closed || CORE.cap(D, d) <= CORE.used(D, d)) { if (b) dayDlg(d); return; } if (inl?.d !== d) { inl = { d, v: '' }; draw(); } else $('#in-t').focus(); return; }
     if (!b) return; if (b.dataset.b) detail(bk(b.dataset.b)); };
   if (own) inWire(s);
+}
+/* 把整個月畫成一張圖 */
+function monthImage(m, color) {
+  const W = 262, G = 8, M = 32, H = 34, HD = 52, days = [...Array(lead(m)).fill(null), ...dates(m)]; while (days.length % 7) days.push(null);
+  const cells = days.map(d => d && { d, o: CORE.day(D, d), left: CORE.cap(D, d) - CORE.used(D, d), p: CORE.held(D, d).flatMap(b => [{ t: CORE.label(b), paid: b.status === 'paid' }, ...CORE.list(b.partners).map(t => ({ t, sub: 1, paid: b.status === 'paid' }))]) });
+  const rows = []; for (let i = 0; i < cells.length; i += 7) { const w = cells.slice(i, i + 7); rows.push({ w, h: HD + Math.max(2, ...w.map(x => x ? x.p.length : 0)) * (H + 4) + 18 }); }
+  const cv = document.createElement('canvas'), top = 168; cv.width = M * 2 + W * 7 + G * 6; cv.height = top + rows.reduce((n, x) => n + x.h, 0) + M;
+  const x = cv.getContext('2d'), F = (w, s) => x.font = `${w} ${s}px "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif`;
+  x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.textBaseline = 'middle'; x.fillStyle = '#1c1e3d'; F(900, 50); x.fillText(`${D.settings.marketName} ${mName(m)}班表`, M, 58);
+  if (color) { let rx = cv.width - M; F(700, 22); [['未匯款', '#f5c4bc', '#6b251c'], ['已匯款', '#c3cff2', '#23305f']].forEach(k => { rx -= 104; x.fillStyle = k[1]; x.beginPath(); x.roundRect(rx, 40, 96, 36, 7); x.fill(); x.fillStyle = k[2]; x.textAlign = 'center'; x.fillText(k[0], rx + 48, 59); x.textAlign = 'left'; }); }
+  F(700, 22); x.fillStyle = '#585b80'; x.textAlign = 'center'; [...WD].forEach((w, i) => x.fillText('週' + w, M + i * (W + G) + W / 2, 132)); x.textAlign = 'left';
+  let y = top;
+  rows.forEach(row => { row.w.forEach((c, i) => { if (!c) return; const X = M + i * (W + G); x.fillStyle = '#d5d6ec'; x.fillRect(X, y - 6, W, 3); x.fillStyle = '#1c1e3d'; F(800, 30); x.fillText(+c.d.slice(8), X + 6, y + 22);
+    F(700, 19); x.fillStyle = '#585b80'; x.textAlign = 'right'; x.fillText(c.o.closed ? '休市' : c.left > 0 ? '剩 ' + c.left : '額滿', X + W - 6, y + 23); x.textAlign = 'left';
+    c.p.forEach((p, k) => { const Y = y + HD + k * (H + 4), blue = !color || p.paid, ind = p.sub ? 24 : 10; x.globalAlpha = p.sub ? .8 : 1; x.fillStyle = blue ? '#c3cff2' : '#f5c4bc'; x.beginPath(); x.roundRect(X, Y, W, H, 6); x.fill(); x.globalAlpha = 1; x.fillStyle = blue ? '#23305f' : '#6b251c';
+      let s = 20, t = p.t; F(500, s); while (x.measureText(t).width > W - ind - 8 && s > 14) F(500, --s); while (x.measureText(t).width > W - ind - 8) t = t.replace(/…$/, '').slice(0, -1) + '…'; x.fillText(t, X + ind, Y + H / 2 + 1); }); }); y += row.h; });
+  return cv;
+}
+async function shot(m) {
+  const txt = D.settings.marketName + mName(m) + D.bookings.map(b => b.stall + b.partners).join('') + '班表已未匯款剩額滿休市週一二三四五六日0123456789'; try { await Promise.race([Promise.all([500, 700, 800, 900].map(w => document.fonts.load(w + ' 20px "Noto Sans TC"', txt))), new Promise(k => setTimeout(k, 4000))]); } catch {}
+  let url = '', blob; const name = `${D.settings.marketName}_${m}_班表.png`.replace(/[\\/:*?"<>|]/g, '');
+  const x = dlg(`<div class="stack"><h2>${mName(m)}班表</h2><label class="row"><input type="checkbox" id="h-c" checked> 顯示匯款顏色 <small>要貼給攤商看時可以取消</small></label><div class="row"><a id="h-d" class="btn" download="${esc(name)}">下載圖片</a><button id="h-p">複製圖片</button><button id="h-s" hidden>分享</button><button data-x>關閉</button></div><p class="soft">手機也可以長按圖片儲存。</p><img id="h-i" alt="${mName(m)}班表"></div>`); x.style.width = 'min(1000px,calc(100vw - 24px))';
+  const mk = async () => { blob = await new Promise(k => monthImage(m, $('#h-c', x).checked).toBlob(k, 'image/png')); if (!blob) throw new Error('圖片產生失敗，請再試一次'); if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(blob); $('#h-i', x).src = url; $('#h-d', x).href = url; const f = new File([blob], name, { type: 'image/png' }), ok = !!navigator.canShare?.({ files: [f] }); $('#h-s', x).hidden = !ok; $('#h-s', x).onclick = () => navigator.share({ files: [f] }).catch(() => {}); };
+  $('#h-c', x).onchange = () => mk().catch(e => toast(e.message)); x.addEventListener('close', () => URL.revokeObjectURL(url));
+  $('#h-p', x).onclick = async () => { try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); toast('已複製圖片，可以直接貼到 LINE'); } catch { toast('這個瀏覽器不能複製圖片，請用下載或長按儲存'); } };
+  if (DEMO) $('#h-d', x).hidden = true;
+  await mk();
 }
 /* 在日期格直接打攤商：Enter 加入，可連續打，背後依序存檔 */
 let inl = null, Q = [], run1 = false, ime = false, imeAt = 0;
